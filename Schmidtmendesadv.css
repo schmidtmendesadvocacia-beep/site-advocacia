@@ -954,3 +954,29 @@ section{padding:clamp(3.8rem,7vw,7rem) max(5vw,1rem)}.section-label{letter-spaci
 
 /* Menu compacto apenas em telas menores. */
 @media(min-width:901px){.nav-toggle{display:none!important}}
+
+/* Abertura institucional: restaura a composição centralizada e o mármore original. */
+body>nav{background:rgba(13,12,13,.97);border-bottom:1px solid rgba(230,199,126,.18);box-shadow:none}
+body>nav.scrolled{background:rgba(13,12,13,.99)}
+body>nav .nav-toggle{background:#211c20}
+#home.hero-institutional{min-height:100svh;padding:calc(var(--nav-h) + 2rem) 1.4rem 5rem;text-align:center;background:#100e11;display:flex;align-items:center;justify-content:center}
+#home.hero-institutional .hero-bg{background:linear-gradient(180deg,rgba(8,7,9,.74),rgba(8,7,9,.84) 55%,rgba(8,7,9,.94)),url("./assets/black-and-gold-marble-painted-j0p7bzyl3sdvepz0.jpg") center/cover no-repeat}
+#home.hero-institutional .hero-lines{opacity:.12}
+.hero-institutional .hero-content{max-width:950px;width:100%;margin:auto;position:relative;animation:institutionalEntrance .75s ease-out both}
+.hero-institutional .hero-ornament{margin:0 auto 1.5rem;opacity:1;animation:none}
+.hero-institutional .hero-logo{display:block;width:clamp(92px,11vw,132px);height:clamp(92px,11vw,132px);object-fit:contain;margin:0 auto 1.2rem;filter:drop-shadow(0 0 18px #b8974a22)}
+.hero-institutional .hero-firm{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(2.8rem,7.5vw,6.1rem);line-height:1.03;letter-spacing:.035em;font-weight:400;color:#fff8ee;opacity:1;animation:none;margin:0}
+.hero-institutional .hero-sub-wrapper{opacity:1;animation:none;margin:1.1rem auto 1.7rem;gap:1rem;max-width:430px}
+.hero-institutional .hero-sub{color:#e6c77e;letter-spacing:.45em;font-size:.85rem;font-weight:500}
+.hero-institutional .hero-sub-line{background:linear-gradient(90deg,transparent,#e6c77e99);height:1px}
+.hero-institutional .hero-sub-line:last-child{background:linear-gradient(90deg,#e6c77e99,transparent)}
+.hero-institutional .hero-tagline{font:400 clamp(.95rem,1.5vw,1.12rem)/1.85 Montserrat,sans-serif;max-width:610px;margin:0 auto 2rem;color:#e5dbd5;animation:none;opacity:1}
+.hero-institutional .hero-actions{justify-content:center;gap:.9rem;flex-direction:row}
+.hero-institutional .hero-actions a{width:auto;min-width:158px;border-radius:3px;letter-spacing:.025em;font-size:.83rem;padding:.85rem 1.4rem}
+.hero-institutional .hero-cta{background:#e6c77e;color:#160e13}
+.hero-institutional .hero-secondary{background:transparent;border:1px solid #b89860;color:#e6c77e}
+.hero-institutional .hero-registration{color:#c9b9ae;font-size:.7rem;line-height:1.65;margin:1.8rem auto 0}
+.hero-institutional .hero-scroll{color:#e6c77e}
+@keyframes institutionalEntrance{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@media(max-width:560px){#home.hero-institutional{min-height:calc(100svh);padding:calc(var(--nav-h) + 2.3rem) 1.1rem 4.5rem}.hero-institutional .hero-firm{font-size:clamp(2.55rem,10.3vw,3.6rem);letter-spacing:.005em}.hero-institutional .hero-sub{font-size:.72rem;letter-spacing:.32em}.hero-institutional .hero-actions{gap:.65rem}.hero-institutional .hero-actions a{min-width:0;padding:.85rem 1.05rem}.hero-institutional .hero-registration{font-size:.65rem}.hero-institutional .hero-ornament{margin-bottom:1rem}}
+@media(prefers-reduced-motion:reduce){.hero-institutional .hero-content{animation:none!important}}
