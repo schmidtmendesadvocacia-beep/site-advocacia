@@ -1,7 +1,35 @@
-(()=>{'use strict';
-const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-const nav=document.querySelector('nav'),menu=document.querySelector('.nav-links'),toggle=document.querySelector('.nav-toggle');
-if(nav&&menu&&toggle){document.documentElement.classList.add('js-nav');toggle.hidden=false;function closeMenu(){menu.classList.remove('open');toggle.setAttribute('aria-expanded','false')}toggle.addEventListener('click',()=>{const open=menu.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){closeMenu();toggle.focus()}});const navState=()=>nav.classList.toggle('scrolled',window.scrollY>24);window.addEventListener('scroll',navState,{passive:true});navState()}
-const reveals=[...document.querySelectorAll('.reveal')];if(!reduced.matches&&'IntersectionObserver' in window){document.documentElement.classList.add('motion-ready');const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.05});reveals.forEach(e=>observer.observe(e));}
-const sections=[...document.querySelectorAll('section[id]')],links=[...document.querySelectorAll('.nav-links a[href^="#"]')];let queued=false;function mark(){let current='home';const offset=(nav?.offsetHeight||80)+50;sections.forEach(s=>{if(s.getBoundingClientRect().top<=offset)current=s.id});links.forEach(a=>{if(a.getAttribute('href')==='#'+current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});queued=false}window.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(mark)}},{passive:true});mark();
-})();
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 60);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+reveals.forEach(el => observer.observe(el));
+
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(sec => {
+    if (window.scrollY >= sec.offsetTop - 120) current = sec.getAttribute('id');
+  });
+  navLinks.forEach(a => {
+    const isCurrent = a.getAttribute('href') === `#${current}`;
+    a.style.color = isCurrent ? 'var(--gold)' : '';
+    a.style.opacity = isCurrent ? '1' : '';
+  });
+});
+
+const contatoForm = document.querySelector('.contato-form');
+const submitButton = document.querySelector('.btn-submit');
+
+// Não bloqueamos o envio do formulário para que o Formsubmit.co possa processar o POST.
+// Se precisar de feedback customizado antes de redirecionar, podemos implementar isso com AJAX.
+if (!contatoForm || !submitButton) {
+  // Nada a fazer aqui.
+}
