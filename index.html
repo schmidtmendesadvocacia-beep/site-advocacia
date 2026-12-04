@@ -17,17 +17,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="Schmidtmendesadv.css">
 <script src="Schmidtmendesadv.js" defer></script>
-<style>.nav-links{gap:clamp(.5rem,1.1vw,1.5rem)}@media(max-width:1050px){nav{flex-wrap:wrap;gap:.5rem}.nav-links{display:flex!important;flex-wrap:wrap;justify-content:center;gap:.55rem 1rem;order:3;width:100%}.nav-links a{letter-spacing:.05em;font-size:.68rem}section[id]{scroll-margin-top:110px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1!important;transform:none!important}}</style>
+
 </head>
 <body>
 
-<nav>
-  <div class="nav-logo">
+<a class="skip-link" href="#home">Ir para o conteúdo</a>
+<nav aria-label="Menu principal">
+  <a href="#home" class="nav-logo" aria-label="Schmidt Mendes Advocacia, início">
     <img class="nav-logo-img" src="assets/Gemini_Generated_Image_hbgyanhbgyanhbgy-removebg-preview.png" alt="Logo Schmidt Mendes">
-    <span>Schmidt Mendes</span>
-  </div>
-    <ul class="nav-links">
-    <li><a href="index.html">Início</a></li>
+    <span>Schmidt Mendes <small>ADVOCACIA</small></span>
+  </a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links" hidden>Menu <span aria-hidden="true">☰</span></button>
+    <ul class="nav-links" id="nav-links">
+    <li><a href="#home">Início</a></li>
     <li><a href="#sobre">Sobre</a></li>
     <li><a href="#curriculo">Currículo</a></li>
     <li><a href="#areas">Áreas</a></li>
@@ -53,34 +55,27 @@
   </div>
 </nav>
 
-<section id="home">
-  <div class="hero-bg"></div>
-  <div class="hero-lines"></div>
-
-  <div class="hero-content">
-    <div class="hero-ornament">
-      <div class="ornament-line"></div>
-      <div class="ornament-diamond"></div>
-      <div class="ornament-line right"></div>
+<section id="home" aria-label="Apresentação do escritório">
+  <div class="hero-bg" aria-hidden="true"></div><div class="hero-lines" aria-hidden="true"></div><div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-content hero-layout">
+    <div class="hero-main">
+      <p class="hero-kicker"><span class="status-dot"></span> ADVOCACIA JUDICIAL E EXTRAJUDICIAL</p>
+      <h1 class="hero-firm"><span class="hero-initial">S</span>chmidt<br><span class="hero-initial">M</span>endes <span class="hero-brand-end">Advocacia</span></h1>
+      <p class="hero-tagline">Assessoria jurídica com atenção às particularidades de cada caso. Atendimento em todo o Brasil.</p>
+      <div class="hero-actions"><a href="#areas" class="hero-cta">Áreas de atuação <span aria-hidden="true">↗</span></a><a href="#contato" class="hero-secondary">Canais de atendimento <span aria-hidden="true">→</span></a></div>
+      <p class="hero-registration">OAB/SP 66.867 · Sociedade Individual de Advocacia</p>
     </div>
-
-    <h1 class="hero-firm"><span class="hero-initial">S</span>chmidt <span class="hero-initial">M</span>endes</h1>
-    <div class="hero-sub-wrapper">
-      <div class="hero-sub-line"></div>
-      <p class="hero-sub">ADVOCACIA</p>
-      <div class="hero-sub-line"></div>
+    <div class="hero-feature" role="region" aria-label="Destaques do escritório">
+      <div class="feature-top"><span>EM DESTAQUE</span><span id="feature-counter">01 / 03</span></div>
+      <div class="feature-stage" id="feature-stage">
+        <article class="feature-slide" data-slide="0"><div class="feature-symbol" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="50" cy="50" r="46" opacity=".25"/><circle cx="50" cy="50" r="38" opacity=".5"/><path d="M50 24v50M32 74h36M22 40h56M27 40l-12 22h24L27 40zm46 0L61 62h24L73 40zM42 24h16"/><path d="M15 62q12 14 24 0M61 62q12 14 24 0"/></svg></div><span class="feature-label">ATUAÇÃO JURÍDICA</span><h2>Direito em cada etapa da vida.</h2><p>Família, sucessões, imóveis, trabalho, consumo e saúde.</p><a href="#areas">Conheça as áreas <span aria-hidden="true">↗</span></a></article>
+        <article class="feature-slide" data-slide="1" hidden><div class="feature-symbol" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="50" cy="50" r="46" opacity=".25"/><path d="M24 30q13-6 26 3 13-9 26-3v41q-13-6-26 3-13-9-26-3zM50 33v41M31 42l12 3M31 50l12 3M57 45l12-3M57 53l12-3"/></svg></div><span class="feature-label">EDITORIAL JURÍDICO</span><h2>Análises e atualidades.</h2><p>Legislação, jurisprudência e os efeitos práticos das mudanças jurídicas.</p><a href="/analises/">Ler análises <span aria-hidden="true">↗</span></a></article>
+        <article class="feature-slide" data-slide="2" hidden><div class="feature-symbol" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="50" cy="50" r="46" opacity=".25"/><rect x="21" y="30" width="58" height="40" rx="5"/><path d="m43 41 18 9-18 9zM27 24h46M27 76h46"/></svg></div><span class="feature-label">CONTEÚDO E CULTURA</span><h2>Direito além dos códigos.</h2><p>Cultura pop, videogames e informação jurídica para o cotidiano.</p><a href="/publicacoes/">Ver publicações <span aria-hidden="true">↗</span></a></article>
+      </div>
+      <div class="feature-controls" hidden id="feature-controls"><button type="button" id="feature-prev" aria-label="Destaque anterior">‹</button><div class="feature-dots" role="group" aria-label="Escolher destaque"><button type="button" data-go="0" aria-label="Destaque 1" aria-pressed="true"></button><button type="button" data-go="1" aria-label="Destaque 2" aria-pressed="false"></button><button type="button" data-go="2" aria-label="Destaque 3" aria-pressed="false"></button></div><button type="button" id="feature-next" aria-label="Próximo destaque">›</button><button type="button" id="feature-play" aria-label="Iniciar troca automática" aria-pressed="false">▶</button></div>
     </div>
-
-    <p class="hero-tagline">
-      "Direito que protege. Estratégia que transforma.<br>Comprometimento que faz a diferença."
-    </p>
-
-    <a href="#contato" class="hero-cta">Canais de atendimento</a>
   </div>
-
-  <div class="scroll-hint">
-    <div class="scroll-line"></div>
-  </div>
+  <a class="hero-scroll" href="#sobre">Conheça o escritório <span aria-hidden="true">↓</span></a>
 </section>
 
 <section id="sobre">
@@ -88,7 +83,7 @@
     <div class="sobre-image-wrap reveal">
       <div class="sobre-frame">
         <div class="sobre-placeholder">
-          <img class="sobre-photo" src="assets/Image Editing (2).png" alt="Foto da Advogada" style="width:100%;height:100%;object-fit:cover;display:block;">
+          <img class="sobre-photo" loading="lazy" decoding="async" src="assets/Image Editing (2).png" alt="Foto da Advogada" style="width:100%;height:100%;object-fit:cover;display:block;">
         </div>
       </div>
       <div class="sobre-badge">OAB/SP 66.867
@@ -156,7 +151,7 @@
       <div class="sobre-image-wrap reveal" style="width:260px;flex:0 0 260px;">
         <div class="sobre-frame">
           <div class="sobre-placeholder">
-            <img class="sobre-photo" src="assets/ChatGPT Image 16 de mai. de 2026, 17_04_55.png" alt="Dra. Sabrina Mendes" style="width:100%;height:100%;object-fit:cover;display:block;">
+            <img class="sobre-photo" loading="lazy" decoding="async" src="assets/ChatGPT Image 16 de mai. de 2026, 17_04_55.png" alt="Dra. Sabrina Mendes" style="width:100%;height:100%;object-fit:cover;display:block;">
           </div>
         </div>
         <div class="sobre-badge">OAB/SP 539.254 | OAB/RS 143.842-A
@@ -271,8 +266,8 @@
     <div class="area-card reveal"><div class="area-num">10</div><svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 21S3 15 3 9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12z"/><path d="M8 12h8m-4-4v8"/></svg><div class="area-name">Direito à Saúde</div><p class="area-desc">Questões jurídicas relacionadas a planos de saúde, negativas de cobertura e acesso a tratamentos.</p></div>
   </div>
 </section>
-<section id="publicacoes" style="padding:5rem 6vw;background:#151515"><div class="section-label">Conteúdo jurídico</div><h2 class="section-title">Publicações e <em>artigos</em></h2><p style="margin:1rem 0 2rem;line-height:1.7">Conheça nossas séries Direito na Cultura Pop e Direito em Modo Gamer, além de conteúdos informativos sobre o Direito brasileiro.</p><div class="areas-grid"><article class="area-card"><div class="section-label">Direito em Modo Gamer</div><h3 class="area-name">The Sims e o Direito Imobiliário</h3><p class="area-desc">Registro de imóveis, construções, locação e conflitos de vizinhança sob a perspectiva do jogo The Sims.</p><a href="/publicacoes/the-sims-direito-imobiliario/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler publicação</a></article><article class="area-card"><div class="section-label">Direito na Cultura Pop</div><h3 class="area-name">Direito fora dos contos de fadas: parte 2</h3><p class="area-desc">Frozen, Mulan, Aladdin, Branca de Neve, Enrolados e Procurando Nemo sob a perspectiva jurídica.</p><a href="/publicacoes/direito-contos-de-fadas-2/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler publicação</a></article><article class="area-card"><div class="section-label">Direito à Saúde</div><h3 class="area-name">Uma Prova de Amor: autonomia e dignidade na saúde</h3><p class="area-desc">Uma reflexão sobre consentimento, direitos da criança e do adolescente e decisões sobre tratamentos médicos.</p><a href="/publicacoes/uma-prova-de-amor-direito-saude/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler publicação</a></article></div><p style="margin-top:2rem"><a href="/publicacoes/" style="color:#d4b572;border-bottom:1px solid #d4b572;padding-bottom:.3rem">Ver todas as publicações</a></p></section>
-<section id="analises" style="padding:5rem 6vw;background:#101010;border-top:1px solid rgba(184,151,74,.25)"><div class="section-label">Editorial jurídico</div><h2 class="section-title">Análises e <em>atualidades jurídicas</em></h2><p style="margin:1rem 0 2rem;line-height:1.7">Alterações normativas, decisões judiciais e artigos técnicos, com fontes oficiais e análise de suas consequências práticas.</p><div class="areas-grid"><article class="area-card"><div class="section-label">Processo Civil e tecnologia</div><h3 class="area-name">Assinatura pelo GOV.BR no PJe: o alcance da Resolução CNJ nº 703/2026</h3><p class="area-desc">O CNJ passou a admitir assinaturas eletrônicas avançadas em procurações e documentos processuais destinados ao PJe. Entenda os limites da medida e os cuidados com a validação.</p><a href="/analises/assinatura-gov-br-pje-resolucao-703-2026/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler análise</a></article><article class="area-card"><div class="section-label">Direito das Sucessões</div><h3 class="area-name">Inventário extrajudicial e ITCMD: o que muda com a Resolução CNJ nº 695/2026</h3><p class="area-desc">A alteração da Resolução nº 35/2007 desvincula a escritura de inventário e partilha do pagamento antecipado do ITCMD, sem eliminar a obrigação tributária.</p><a href="/analises/inventario-extrajudicial-itcmd-resolucao-695-2026/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler análise</a></article></div><p style="margin-top:2rem"><a href="/analises/" style="color:#d4b572;border-bottom:1px solid #d4b572;padding-bottom:.3rem">Ver todas as análises jurídicas</a></p></section>
+<section id="publicacoes" class="content-section"><div class="section-label">Conteúdo jurídico</div><h2 class="section-title">Direito, cultura <em>e cotidiano</em></h2><p style="margin:1rem 0 2rem;line-height:1.7">Conheça nossas séries Direito na Cultura Pop e Direito em Modo Gamer, além de conteúdos informativos sobre o Direito brasileiro.</p><div class="areas-grid"><article class="area-card"><div class="section-label">Direito em Modo Gamer</div><h3 class="area-name">The Sims e o Direito Imobiliário</h3><p class="area-desc">Registro de imóveis, construções, locação e conflitos de vizinhança sob a perspectiva do jogo The Sims.</p><a href="/publicacoes/the-sims-direito-imobiliario/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler publicação</a></article><article class="area-card"><div class="section-label">Direito na Cultura Pop</div><h3 class="area-name">Direito fora dos contos de fadas: parte 2</h3><p class="area-desc">Frozen, Mulan, Aladdin, Branca de Neve, Enrolados e Procurando Nemo sob a perspectiva jurídica.</p><a href="/publicacoes/direito-contos-de-fadas-2/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler publicação</a></article><article class="area-card"><div class="section-label">Direito à Saúde</div><h3 class="area-name">Uma Prova de Amor: autonomia e dignidade na saúde</h3><p class="area-desc">Uma reflexão sobre consentimento, direitos da criança e do adolescente e decisões sobre tratamentos médicos.</p><a href="/publicacoes/uma-prova-de-amor-direito-saude/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler publicação</a></article></div><p style="margin-top:2rem"><a href="/publicacoes/" style="color:#d4b572;border-bottom:1px solid #d4b572;padding-bottom:.3rem">Ver todas as publicações</a></p></section>
+<section id="analises" class="content-section"><div class="section-label">Editorial jurídico</div><h2 class="section-title">Análises e <em>atualidades jurídicas</em></h2><p style="margin:1rem 0 2rem;line-height:1.7">Alterações normativas, decisões judiciais e artigos técnicos, com fontes oficiais e análise de suas consequências práticas.</p><div class="areas-grid"><article class="area-card"><div class="section-label">Processo Civil e tecnologia</div><h3 class="area-name">Assinatura pelo GOV.BR no PJe: o alcance da Resolução CNJ nº 703/2026</h3><p class="area-desc">O CNJ passou a admitir assinaturas eletrônicas avançadas em procurações e documentos processuais destinados ao PJe. Entenda os limites da medida e os cuidados com a validação.</p><a href="/analises/assinatura-gov-br-pje-resolucao-703-2026/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler análise</a></article><article class="area-card"><div class="section-label">Direito das Sucessões</div><h3 class="area-name">Inventário extrajudicial e ITCMD: o que muda com a Resolução CNJ nº 695/2026</h3><p class="area-desc">A alteração da Resolução nº 35/2007 desvincula a escritura de inventário e partilha do pagamento antecipado do ITCMD, sem eliminar a obrigação tributária.</p><a href="/analises/inventario-extrajudicial-itcmd-resolucao-695-2026/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler análise</a></article></div><p style="margin-top:2rem"><a href="/analises/" style="color:#d4b572;border-bottom:1px solid #d4b572;padding-bottom:.3rem">Ver todas as análises jurídicas</a></p></section>
 <section id="contato">
   <div class="contato-wrap">
     <div class="reveal">
@@ -327,20 +322,20 @@
         <input type="hidden" name="_captcha" value="false">
         <div class="form-row">
           <div class="form-group">
-            <label>Nome</label>
+            <label for="contact-name">Nome</label>
             <input id="contact-name" name="name" type="text" placeholder="Seu nome completo" required>
           </div>
           <div class="form-group">
-            <label>Telefone</label>
+            <label for="contact-phone">Telefone</label>
             <input id="contact-phone" name="phone" type="tel" placeholder="(00) 00000-0000">
           </div>
         </div>
         <div class="form-group">
-          <label>E-mail</label>
+          <label for="contact-email">E-mail</label>
           <input id="contact-email" name="email" type="email" placeholder="seu@email.com" required>
         </div>
         <div class="form-group">
-          <label>Área de interesse</label>
+          <label for="contact-area">Área de interesse</label>
           <select id="contact-area" name="area">
             <option value="" disabled selected>Selecione uma área</option>
             <option>Trabalhista</option>
@@ -357,7 +352,7 @@
           </select>
         </div>
         <div class="form-group">
-          <label>Mensagem</label>
+          <label for="contact-message">Mensagem</label>
           <textarea id="contact-message" name="message" placeholder="Descreva brevemente sua situação..." required></textarea>
         </div>
         <button type="submit" class="btn-submit">Enviar Mensagem</button>
