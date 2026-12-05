@@ -26,6 +26,99 @@
 #areas summary:focus-visible { outline: 3px solid var(--accent); outline-offset: -5px; }
 #areas details .area-desc { margin: 0; padding: 0 1.5rem 1.25rem; }
 </style>
+<style>
+/* Revisão visual da página inicial: identidade bordô, ouro e marfim */
+:root{--gold:#efcc8d;--gold-light:#ffe2af;--text-muted:#d1bdc5;--border:rgba(239,204,141,.25)}
+body{background:#1b1017;color:#fff5ed;line-height:1.65}
+body::before{display:none}
+nav{background:#24121c;box-shadow:0 4px 24px #140b1255;gap:1rem;padding:.85rem max(4vw,calc((100% - 1320px)/2));border-bottom:1px solid #8c5962}
+.nav-logo{letter-spacing:.09em;white-space:nowrap}
+.nav-logo-img{width:46px;height:46px}
+nav .nav-links a{font-size:.75rem;letter-spacing:.03em;text-transform:none;font-weight:600;display:inline-flex;min-height:44px;align-items:center}
+.nav-socials{gap:.35rem}
+.nav-socials a,.footer-socials a{width:36px;height:36px;border:1px solid #d9b57c38;border-radius:50%;opacity:1}
+.nav-socials a:hover,.footer-socials a:hover{background:#754259;color:#fff}
+#home{min-height:clamp(480px,72vh,720px);grid-template-columns:1.25fr .75fr;gap:clamp(2rem,7vw,7rem);padding:clamp(4rem,7.5vw,8rem) max(6vw,calc((100% - 1200px)/2));background:radial-gradient(ellipse at 82% 30%,#ab526344,transparent 52%),radial-gradient(ellipse at 10% 100%,#a2484d33,transparent 55%),linear-gradient(125deg,#31121f,#641f3c 65%,#351421);border-bottom:1px solid #e0b77699;isolation:isolate}
+#home::before{content:"";position:absolute;inset:1.15rem;border:1px solid #edce8e26;pointer-events:none;z-index:-1}
+.home-kicker{display:inline-flex;align-items:center;gap:.6rem;color:#ffe0a8;font-size:.75rem;letter-spacing:.13em}
+.home-kicker::before{content:"";width:1.7rem;height:1px;background:#edcc92}
+#home h1{font-size:clamp(4rem,8.8vw,8rem);line-height:.86;margin:1.35rem 0 .9rem}
+.home-brand-sub{display:flex;align-items:center;gap:.9rem;letter-spacing:.27em;text-transform:uppercase;font-size:.82rem;font-weight:600;color:#f3d49a;margin:1.6rem 0}
+.home-brand-sub::after{content:"";width:3.5rem;height:1px;background:#f3d49a80}
+.home-intro{font-size:clamp(1rem,1.3vw,1.16rem);color:#fff0ea;max-width:32rem}
+.home-actions{gap:1rem;margin-top:2rem}
+.home-actions a{border:1px solid #f2d49c65;border-radius:6px;padding:.85rem 1.1rem;text-decoration:none;font-weight:600;transition:background .2s,color .2s,transform .2s}
+.home-actions .contact-action{background:#f1d098;color:#301521;border:1px solid #f1d098}
+.home-actions a:hover{background:#ffe2ae;color:#351422;transform:translateY(-2px)}
+.home-credentials{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin-top:2rem;color:#f0d9d7;font-size:.76rem}
+.home-credentials span{display:inline-flex;align-items:center;gap:.45rem}
+.home-credentials span::before{content:"";width:5px;height:5px;background:#eccc90;transform:rotate(45deg)}
+.home-seal{width:min(100%,25rem);background:radial-gradient(circle at 40% 30%,#7b3450,#381725 76%);box-shadow:0 30px 70px #170a124f,inset 0 0 50px #16071030;outline-offset:1rem;position:relative}
+.home-seal::after{content:"";position:absolute;inset:1rem;border:1px solid #e6c98b38;border-radius:50%;pointer-events:none}
+.home-seal img{width:82%;height:82%}
+section:not(#home){padding:clamp(3.5rem,7vw,6.5rem) max(6vw,calc((100% - 1200px)/2))!important}
+.section-label{font-size:.72rem;font-weight:600;letter-spacing:.16em;color:#f0cd93}
+.section-title{font-weight:500;letter-spacing:-.025em;font-size:clamp(2.5rem,4.6vw,4rem);line-height:1.05}
+.section-title em{color:#efcc8d}
+#areas{background:radial-gradient(ellipse at top left,#67294255,transparent 65%),#27131f}
+#areas .areas-intro{grid-template-columns:1.1fr 1fr;align-items:center;gap:2rem;margin-bottom:2.5rem}
+#areas .areas-desc{font-size:1rem;line-height:1.75}
+#areas .section-title{margin-bottom:0}
+#areas .areas-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+#areas details.area-card{border:1px solid #ab788247;border-top:1px solid #d3a87577;border-radius:10px;background:linear-gradient(125deg,#432335,#321c2b);box-shadow:0 6px 18px #180c152a;transition:background .2s,border-color .2s;align-self:start}
+#areas details.area-card:hover,#areas details[open]{border-color:#e4bb7c;background:linear-gradient(125deg,#63304a,#492337)}
+#areas summary.area-name{display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none;min-height:76px;font-size:clamp(1.35rem,2.1vw,1.65rem);line-height:1.15;padding:1.15rem 1.4rem}
+#areas summary::-webkit-details-marker{display:none}
+#areas summary::after{content:"+";display:grid;place-items:center;flex:0 0 30px;height:30px;border:1px solid #eac98d75;border-radius:50%;font:400 1.3rem/1 Montserrat,sans-serif;color:#f1d099}
+#areas details[open] summary::after{content:"−"}
+#areas details .area-desc{padding:0 1.4rem 1.4rem;font-size:.94rem;color:#f3e2e6;line-height:1.65}
+#sobre{background:#311a29}
+.sobre-grid{gap:clamp(2rem,5vw,5rem)}
+.sobre-frame{padding:10px;border:1px solid #e9c88e66;border-radius:13px}
+.sobre-frame::before,.sobre-frame::after{display:none}
+.sobre-placeholder{overflow:hidden;border-radius:8px;background:#432233}
+.sobre-badge{border-radius:5px;background:#f0cf95;color:#30121f;right:-.35rem;bottom:1.5rem;padding:.75rem 1rem;max-width:100%}
+.sobre-text p,.contato-intro{font-size:1rem;color:#f1e0e5;font-weight:400;line-height:1.8}
+.sobre-role,.stat-label{color:#e0c6ce;letter-spacing:.08em}
+.sobre-stats{gap:2rem;padding-top:1.5rem;margin-top:1.7rem}
+.stat-number{font-size:2.7rem}
+#curriculo{background:linear-gradient(135deg,#24121e,#392035)}
+#curriculo .curriculo-wrap{max-width:1200px;margin:auto;padding:0!important}
+#curriculo p{font-size:1rem;line-height:1.8;color:#f0dce4}
+#curriculo ul{list-style:none;display:grid;gap:.6rem}
+#curriculo li{position:relative;padding:.65rem .8rem .65rem 1.5rem;border-bottom:1px solid #ddba8b22;color:#f2e3e8;font-size:.94rem}
+#curriculo li::before{content:"";position:absolute;left:.2rem;top:1.15rem;width:6px;height:6px;background:#dcb878;transform:rotate(45deg)}
+#publicacoes{background:radial-gradient(ellipse at top right,#85424e44,transparent 60%),#421d32!important}
+#analises{background:linear-gradient(125deg,#2b1727,#50243d)!important}
+#publicacoes .areas-grid,#analises .areas-grid{gap:1.15rem;align-items:stretch}
+#analises .areas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#publicacoes article.area-card,#analises article.area-card{background:linear-gradient(140deg,#63344c,#392033);border:1px solid #c6929b55;border-top:3px solid #e0b57b;border-radius:10px;padding:1.6rem;display:flex;flex-direction:column;box-shadow:0 12px 24px #160b1433}
+#publicacoes article .section-label,#analises article .section-label{letter-spacing:.08em;font-size:.68rem;line-height:1.4}
+#publicacoes article .area-name,#analises article .area-name{font-size:1.65rem;line-height:1.15;font-weight:600}
+#publicacoes article .area-desc,#analises article .area-desc{font-size:.91rem;line-height:1.7;color:#f1dfe4;font-weight:400;margin-bottom:1rem}
+#publicacoes article a,#analises article a{align-self:flex-start;margin-top:auto!important;color:#ffe1a9!important;text-underline-offset:.3em;font-size:.88rem;font-weight:600;padding:.35rem 0}
+#publicacoes article a::after,#analises article a::after{content:" ↗"}
+#contato{background:#2c1725}
+.contato-wrap{gap:clamp(2rem,5vw,5rem)}
+.contato-info-label{color:#efcd93;font-size:.7rem;letter-spacing:.1em}
+.contato-info-val{font-size:.95rem;overflow-wrap:anywhere}
+.contato-info-val a{color:inherit;text-underline-offset:.2em}
+.contato-icon{border-radius:8px;background:#533046}
+.contato-form{padding:clamp(1rem,3vw,2rem);border:1px solid #c3939c55;background:#432438;border-radius:12px;box-shadow:0 15px 36px #160b1533}
+.form-group label{font-size:.74rem;color:#f5dedf;letter-spacing:.05em;text-transform:none;font-weight:600}
+.form-group input,.form-group select,.form-group textarea{font-size:1rem;font-weight:400;min-height:48px;border:1px solid #c498a277;background:#2b1726;border-radius:6px}
+.form-group select{appearance:auto}
+.form-group input::placeholder,.form-group textarea::placeholder{color:#c9afb9}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:2px solid #efcc8d;outline-offset:2px}
+.btn-submit{border-radius:6px;background:#f0cf95;color:#321422;font-size:.85rem;letter-spacing:.05em;min-height:50px}
+footer{background:#1e101a;border-top:1px solid #ab788255;padding:2.2rem 6vw}
+.footer-copy,.footer-oab{color:#d5bec8;line-height:1.8;letter-spacing:.03em;font-size:.72rem}
+a:focus-visible,button:focus-visible,#areas summary:focus-visible{outline:3px solid #ffe2a8;outline-offset:3px}
+@media(max-width:1050px){nav{padding:.65rem 5vw}.nav-logo{font-size:1rem}#home{min-height:auto}.home-seal{width:min(100%,19rem)}}
+@media(max-width:900px){#sobre .sobre-image-wrap{display:block;max-width:340px;margin:auto;width:100%}#curriculo .sobre-image-wrap{display:block;max-width:100%}#publicacoes .areas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){#home{grid-template-columns:1fr;gap:1.5rem;padding:3.4rem 6vw 3rem}#home::before{inset:.5rem}#home h1{font-size:clamp(3.9rem,16vw,6rem)}.home-seal{display:grid;width:8rem;justify-self:end;outline-offset:.3rem;position:absolute;right:7%;bottom:1.5rem;opacity:.17;z-index:-1}.home-actions{align-items:stretch;gap:.65rem}.home-actions a{justify-content:center}.home-credentials{font-size:.72rem}#areas .areas-intro{grid-template-columns:1fr;gap:1rem}#areas .areas-grid,#publicacoes .areas-grid,#analises .areas-grid{grid-template-columns:1fr}#areas summary.area-name{min-height:66px}.sobre-stats{gap:1rem}#curriculo .sobre-image-wrap{flex:0 1 260px!important}.contato-wrap{gap:2rem}footer{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
 
@@ -68,11 +161,13 @@
   <div class="home-copy">
     <p class="home-kicker">Advocacia em todo o Brasil</p>
     <h1>Schmidt<br><em>Mendes</em></h1>
+    <p class="home-brand-sub">Advocacia</p>
     <p class="home-intro">Atendimento jurídico para pessoas, famílias e empresas. Converse com a equipe sobre o seu caso.</p>
     <div class="home-actions">
       <a class="contact-action" href="https://wa.me/5511991255327">Falar pelo WhatsApp <span aria-hidden="true">↗</span></a>
       <a href="#areas">Ver áreas de atuação <span aria-hidden="true">↓</span></a>
     </div>
+    <div class="home-credentials"><span>OAB/SP 66.867</span><span>Atendimento em todo o Brasil</span></div>
   </div>
   <div class="home-seal" aria-hidden="true"><img src="assets/Gemini_Generated_Image_hbgyanhbgyanhbgy-removebg-preview.png" alt=""></div>
 </section>
@@ -231,7 +326,7 @@
         </div>
         <div>
           <div class="contato-info-label">Telefone / WhatsApp</div>
-          <div class="contato-info-val">(11) 99125-5327</div>
+          <div class="contato-info-val"><a href="https://wa.me/5511991255327">(11) 99125-5327</a></div>
         </div>
       </div>
 
@@ -244,7 +339,7 @@
         </div>
         <div>
           <div class="contato-info-label">E-mail</div>
-          <div class="contato-info-val">escritorio@schmidtmendes.adv.br</div>
+          <div class="contato-info-val"><a href="mailto:escritorio@schmidtmendes.adv.br">escritorio@schmidtmendes.adv.br</a></div>
         </div>
       </div>
 
@@ -267,20 +362,20 @@
         <input type="hidden" name="_captcha" value="false">
         <div class="form-row">
           <div class="form-group">
-            <label>Nome</label>
+            <label for="contact-name">Nome</label>
             <input id="contact-name" name="name" type="text" placeholder="Seu nome completo" required>
           </div>
           <div class="form-group">
-            <label>Telefone</label>
+            <label for="contact-phone">Telefone</label>
             <input id="contact-phone" name="phone" type="tel" placeholder="(00) 00000-0000">
           </div>
         </div>
         <div class="form-group">
-          <label>E-mail</label>
+          <label for="contact-email">E-mail</label>
           <input id="contact-email" name="email" type="email" placeholder="seu@email.com" required>
         </div>
         <div class="form-group">
-          <label>Área de interesse</label>
+          <label for="contact-area">Área de interesse</label>
           <select id="contact-area" name="area">
             <option value="" disabled selected>Selecione uma área</option>
             <option>Trabalhista</option>
@@ -297,7 +392,7 @@
           </select>
         </div>
         <div class="form-group">
-          <label>Mensagem</label>
+          <label for="contact-message">Mensagem</label>
           <textarea id="contact-message" name="message" placeholder="Descreva brevemente sua situação..." required></textarea>
         </div>
         <button type="submit" class="btn-submit">Enviar Mensagem</button>
