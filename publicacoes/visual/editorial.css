@@ -1,0 +1,40 @@
+/* Visual editorial exclusivo das páginas que carregam este arquivo. */
+.vl-page{--vl-ink:#422033;--vl-paper:#fff5e7;--vl-gold:#e8c986}
+.vl-page .wrap{max-width:1180px}
+.vl-page .intro{color:#f1dce4}
+.vl-page .eyebrow,.vl-page .edition{color:#f0ce87}
+.vl-page .grid,.vl-page .editorial-grid{gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.vl-page .tile,.vl-page .editorial-card{padding:0 1.4rem 1.45rem;overflow:hidden;background:#fff5e7;color:#422033;border:1px solid #e5c694;border-radius:16px;box-shadow:0 8px 24px #33091c40;min-width:0}
+.vl-page .tile .eyebrow,.vl-page .editorial-card .eyebrow{color:#7e2544;letter-spacing:.09em;font-weight:600;font-size:.72rem}
+.vl-page .tile h2 a,.vl-page .editorial-card h2 a{color:#422033;text-decoration:none}
+.vl-page .tile h2 a:hover,.vl-page .editorial-card h2 a:hover{text-decoration:underline;color:#742140}
+.vl-page .tile p,.vl-page .editorial-card p{color:#634655}
+.vl-page .tile .date,.vl-page .editorial-card .date{color:#6b5260}
+.vl-page .tile .link,.vl-page .editorial-card .link{color:#812744;border-color:#812744;font-weight:600}
+.vl-page .vl-cover{display:block;width:calc(100% + 2.8rem);max-width:none;margin:0 -1.4rem 1.15rem;aspect-ratio: 16/9;object-fit:cover;flex:none}
+.vl-page .vl-article-cover{width:100%;aspect-ratio: 16/7;object-fit:cover;border-radius:16px;margin:1.4rem 0 1rem;display:block}
+.vl-page .article{max-width:850px}
+.vl-page .article .lead{color:#f6e9e0}
+.vl-page .article .reading-summary,.vl-page .article .reading-example,.vl-page .article .sourcebox,.vl-page .vl-note{color:#422033;background:#fff5e7;border:0;border-radius:14px;padding:1.4rem;margin:1.6rem 0;overflow-wrap:anywhere}
+.vl-page .article .reading-summary h2,.vl-page .article .reading-example h2,.vl-page .article .sourcebox h2,.vl-page .vl-note h2{color:#54203a;margin:0 0 .8rem;font-size:1.8rem}
+.vl-page .reading-summary dl{display:grid;gap:.6rem;margin:0}
+.vl-page .reading-summary dt{background:#e0eadf;color:#315542;padding:.75rem 1rem 0;border-radius:10px 10px 0 0;margin:0;font-weight:700}
+.vl-page .reading-summary dd{background:#e0eadf;color:#263b30;padding:.2rem 1rem .9rem;border-radius:0 0 10px 10px;margin:-.6rem 0 0;line-height:1.6}
+.vl-page .reading-summary dt:nth-of-type(2),.vl-page .reading-summary dd:nth-of-type(2){background:#eadced;color:#50365b}
+.vl-page .reading-summary dt:nth-of-type(3),.vl-page .reading-summary dd:nth-of-type(3){background:#f8e3b8;color:#624619}
+.vl-page .article .reading-example{background:#e3ecdf;border-left:5px solid #48755b}
+.vl-page .article .reading-example h2{color:#315542}
+.vl-page .article .sourcebox{background:#f5e5ca}
+.vl-page .article .sourcebox a{color:#792541;text-decoration:underline}
+.vl-page .article .sourcebox .date{color:#674f44}
+.vl-page .vl-note{background:#eadced;border-left:5px solid #895b98}
+.vl-page .vl-note p{margin:.4rem 0;color:#422033}
+.vl-page .vl-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:.75rem;padding:0;list-style:none;counter-reset:steps;margin:1.2rem 0}
+.vl-page .vl-steps li{counter-increment:steps;padding:1rem;background:#fff5e7;color:#422033;border-radius:12px;border:1px solid #e5c694}
+.vl-page .vl-steps li::before{content:counter(steps);display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:#792541;color:white;font-weight:700;margin-bottom:.6rem}
+.vl-page .vl-steps strong{display:block;margin-bottom:.3rem}
+.vl-page .vl-article-cover,.vl-page .vl-cover{background:#f6e5c9}
+.vl-page .vl-heading-icon{display:inline-block;margin-right:.5em;font-family:system-ui,sans-serif;font-size:.85em}
+.vl-page a:focus-visible{outline:3px solid #d89645;outline-offset:4px}
+.vl-page [hidden]{display:none!important}
+@media(max-width:600px){.vl-page .tile,.vl-page .editorial-card{padding:0 1rem 1.2rem}.vl-page .vl-cover{width:calc(100% + 2rem);margin-inline:-1rem}.vl-page .article .reading-summary,.vl-page .article .reading-example,.vl-page .article .sourcebox,.vl-page .vl-note{padding:1rem}.vl-page .vl-article-cover{aspect-ratio:16/9}}
