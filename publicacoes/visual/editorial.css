@@ -38,3 +38,30 @@
 .vl-page a:focus-visible{outline:3px solid #d89645;outline-offset:4px}
 .vl-page [hidden]{display:none!important}
 @media(max-width:600px){.vl-page .tile,.vl-page .editorial-card{padding:0 1rem 1.2rem}.vl-page .vl-cover{width:calc(100% + 2rem);margin-inline:-1rem}.vl-page .article .reading-summary,.vl-page .article .reading-example,.vl-page .article .sourcebox,.vl-page .vl-note{padding:1rem}.vl-page .vl-article-cover{aspect-ratio:16/9}}
+
+/* Índices de leitura */
+.catalogo { background: #fbf3e7; color: #432635; }
+.catalogo .wrap { padding-top: 2rem; }
+.catalogo header, .catalogo footer { background: #351825; color: #f7e9d9; }
+.catalogo .menu a { display: inline-flex; align-items: center; min-height: 44px; color: #f9e8cf; }
+.catalogo .menu [aria-current] { text-decoration: underline; text-underline-offset: .45em; }
+.catalogo .catalog-hero {
+  border-radius: 1rem; padding: clamp(1.6rem,5vw,4rem); color: #fff6eb;
+  background: linear-gradient(105deg,#411529,#782b4a 75%,#8a4454);
+}
+.catalogo .news-hero { background: linear-gradient(105deg,#173e39,#285a54 75%,#48685a); }
+.catalogo .catalog-hero h1 { margin-block: .6rem; }
+.catalogo .catalog-hero .intro { color: #fff2e8; }
+.catalogo .news-hero .link { margin-top: .7rem; color: #ffe6ac; }
+.catalogo .notice { color: #513344; background: #f1e4d5; border-color: #925469; }
+.catalogo .notice a { color: #762744; }
+.catalogo .filter { padding: 1.1rem; background: #fffaf2; border: 1px solid #d8c3af; border-radius: .75rem; }
+.catalogo .filter label { flex: 1 1 14rem; min-width: 0; font-weight: 600; }
+.catalogo .filter input, .catalogo .filter select { color-scheme: light; width: 100%; color: #432635; background: white; border-color: #a59489; }
+.catalogo .filter button { min-height: 44px; border: 0; background: transparent; color: #70243b; font: inherit; text-decoration: underline; cursor: pointer; }
+.catalogo #status { color: #604453; }
+.catalogo .vl-cover { height: auto; }
+.catalogo .tile, .catalogo .editorial-card { background: #fffdf8; box-shadow: 0 4px 14px #4023320e; }
+.catalogo .skip-link { position: absolute; top: 0; left: 1rem; padding: .6rem; z-index: 2; background: white; color: #561e35; transform: translateY(-120%); }
+.catalogo .skip-link:focus { transform: none; }
+@media(max-width:600px) { .catalogo .menu { gap: 0 1rem; } .catalogo .wrap { padding-top: 1rem; } }
