@@ -936,3 +936,59 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+/* Identidade da página inicial */
+:root { --gold: #e8c787; --gold-light: #f5deb0; --text-muted: #c4b6ba; }
+nav { position: sticky; background: #28141e; padding-block: .75rem; border-bottom: 1px solid #68434b; }
+nav .nav-links a { opacity: 1; letter-spacing: .07em; }
+.menu-toggle { display: none; }
+.skip-link { position: absolute; z-index: 101; top: 0; left: 1rem; padding: .8rem; background: white; color: #45162a; transform: translateY(-130%); }
+.skip-link:focus { transform: none; }
+a:focus-visible, button:focus-visible { outline: 3px solid #de9b35; outline-offset: 3px; }
+section[id] { scroll-margin-top: 5rem; }
+#home {
+  min-height: auto; padding: clamp(3rem,7vw,7rem) max(6vw,calc((100% - 1200px)/2));
+  display: grid; grid-template-columns: 1.2fr .8fr; gap: 4vw; text-align: left;
+  background: radial-gradient(ellipse at 75% 75%,#81334b 0%, transparent 58%), linear-gradient(115deg,#351420,#551c34 72%,#432036);
+  border-bottom: 4px solid #cdab71;
+}
+.home-copy { position: relative; z-index: 1; }
+.home-kicker { color: #f4d69c; font-size: .8rem; letter-spacing: .15em; text-transform: uppercase; font-weight: 600; }
+#home h1 { margin: 1.1rem 0; font: 500 clamp(4.3rem,8vw,7.7rem)/.85 'Cormorant Garamond',Georgia,serif; letter-spacing: -.045em; }
+#home h1 em { color: #f4d39c; font-weight: 400; }
+.home-intro { max-width: 31rem; color: #f9e9e8; line-height: 1.65; }
+.home-actions { display: flex; align-items: center; gap: 1.3rem; flex-wrap: wrap; margin-top: 1.7rem; }
+.home-actions a { display: inline-flex; gap: .8rem; align-items: center; min-height: 44px; color: #fff3e5; font-size: .9rem; text-underline-offset: .3em; }
+.home-actions .contact-action { padding: .8rem 1.1rem; font-weight: 600; color: #361422; background: #f0cf92; border-radius: .45rem; text-decoration: none; }
+.home-seal { width: min(100%,25rem); aspect-ratio: 1; display: grid; place-items: center; justify-self: center; border-radius: 50%; border: 1px solid #dabb7b80; outline: 1px solid #dabb7b45; outline-offset: .85rem; background: linear-gradient(140deg,#62223c,#321421); }
+.home-seal img { width: 84%; height: 84%; object-fit: contain; }
+#areas { background: #faf2e6; color: #432636; }
+#areas .section-title, #areas .area-name { color: #442236; }
+#areas .section-title em, #areas .section-label { color: #822d4d; }
+#areas .areas-desc, #areas .area-desc { color: #513e48; font-size: .95rem; font-weight: 400; }
+#areas .areas-intro { margin-bottom: 2rem; }
+.areas-grid { gap: 1rem; border: 0; background: transparent; }
+#areas .area-card { --accent: #812f51; background: #f4e3e8; }
+#areas .area-card:nth-child(3n+2) { --accent: #346159; background: #e1eee6; }
+#areas .area-card:nth-child(3n) { --accent: #755020; background: #f5e7c8; }
+#areas .area-card { border-top: 3px solid var(--accent); padding: 1.6rem; border-radius: .65rem; }
+#areas .area-icon { color: var(--accent); opacity: 1; }
+#areas .area-name { font-weight: 600; }
+#publicacoes .area-card, #analises .area-card { background: #39212d; border-radius: .75rem; border-top: 3px solid #ba8a69; }
+#publicacoes .area-desc, #analises .area-desc { color: #e4d6da; }
+section .reveal { opacity: 1; transform: none; }
+@media(max-width:1050px) {
+  nav.interactive .menu-toggle { display: block; margin-left: auto; border: 1px solid #af8c68; border-radius: .35rem; padding: .65rem .9rem; font: inherit; color: #f5deb0; background: transparent; }
+  nav.interactive:not(.menu-open) .nav-links { display: none !important; }
+  nav.interactive .nav-socials { display: none; }
+  nav.interactive .nav-links { max-height: 55vh; overflow-y: auto; justify-content: flex-start; }
+  nav.interactive .nav-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: .8rem; }
+}
+@media(max-width:650px) {
+  #home { grid-template-columns: 1fr; }
+  .home-seal { display: none; }
+  #home h1 { font-size: clamp(4.3rem,17vw,6rem); }
+  .home-actions { gap: .5rem 1rem; }
+  .sobre-stats { flex-wrap: wrap; gap: 1.2rem; }
+  #curriculo .curriculo-wrap > div > div { min-width: 0 !important; }
+}
