@@ -15,19 +15,21 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LegalService","name":"Schmidt Mendes Advocacia","legalName":"Schmidt Mendes Sociedade Individual de Advocacia","url":"https://schmidtmendes.adv.br/","logo":"https://schmidtmendes.adv.br/assets/Gemini_Generated_Image_hbgyanhbgyanhbgy-removebg-preview.png","telephone":"+55 11 99125-5327","email":"escritorio@schmidtmendes.adv.br","areaServed":{"@type":"Country","name":"Brasil"},"sameAs":["https://www.instagram.com/schmidtmendes.advocacia/","https://www.linkedin.com/company/schmidt-mendes-advocacia"],"founder":{"@type":"Person","name":"Sabrina Isabelle Schmidt Mendes"}}</script>
 <link rel="icon" type="image/png" href="assets/Gemini_Generated_Image_hbgyanhbgyanhbgy-removebg-preview.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="Schmidtmendesadv.css">
+<link rel="stylesheet" href="Schmidtmendesadv.css?v=20261205-cor">
 <script src="Schmidtmendesadv.js" defer></script>
 <style>.nav-links{gap:clamp(.5rem,1.1vw,1.5rem)}@media(max-width:1050px){nav{flex-wrap:wrap;gap:.5rem}.nav-links{display:flex!important;flex-wrap:wrap;justify-content:center;gap:.55rem 1rem;order:3;width:100%}.nav-links a{letter-spacing:.05em;font-size:.68rem}section[id]{scroll-margin-top:110px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1!important;transform:none!important}}</style>
 </head>
 <body>
 
-<nav>
+<a class="skip-link" href="#principal">Pular para o conteúdo</a>
+<nav aria-label="Menu principal">
   <div class="nav-logo">
     <img class="nav-logo-img" src="assets/Gemini_Generated_Image_hbgyanhbgyanhbgy-removebg-preview.png" alt="Logo Schmidt Mendes">
     <span>Schmidt Mendes</span>
   </div>
-    <ul class="nav-links">
-    <li><a href="index.html">Início</a></li>
+    <button class="menu-toggle" type="button" hidden aria-expanded="false" aria-controls="menu-principal">Menu ☰</button>
+  <ul id="menu-principal" class="nav-links">
+    <li><a href="#home">Início</a></li>
     <li><a href="#sobre">Sobre</a></li>
     <li><a href="#curriculo">Currículo</a></li>
     <li><a href="#areas">Áreas</a></li>
@@ -53,36 +55,124 @@
   </div>
 </nav>
 
+<main id="principal">
 <section id="home">
-  <div class="hero-bg"></div>
-  <div class="hero-lines"></div>
-
-  <div class="hero-content">
-    <div class="hero-ornament">
-      <div class="ornament-line"></div>
-      <div class="ornament-diamond"></div>
-      <div class="ornament-line right"></div>
+  <div class="home-copy">
+    <p class="home-kicker">Advocacia em todo o Brasil</p>
+    <h1>Schmidt<br><em>Mendes</em></h1>
+    <p class="home-intro">Atendimento jurídico para pessoas, famílias e empresas. Converse com a equipe sobre o seu caso.</p>
+    <div class="home-actions">
+      <a class="contact-action" href="https://wa.me/5511991255327">Falar pelo WhatsApp <span aria-hidden="true">↗</span></a>
+      <a href="#areas">Ver áreas de atuação <span aria-hidden="true">↓</span></a>
     </div>
-
-    <h1 class="hero-firm"><span class="hero-initial">S</span>chmidt <span class="hero-initial">M</span>endes</h1>
-    <div class="hero-sub-wrapper">
-      <div class="hero-sub-line"></div>
-      <p class="hero-sub">ADVOCACIA</p>
-      <div class="hero-sub-line"></div>
+  </div>
+  <div class="home-seal" aria-hidden="true"><img src="assets/Gemini_Generated_Image_hbgyanhbgyanhbgy-removebg-preview.png" alt=""></div>
+</section>
+<section id="areas">
+  <div class="areas-intro reveal">
+    <div>
+      <div class="section-label">Atuação jurídica</div>
+      <h2 class="section-title">Áreas de <em>Atuação</em></h2>
     </div>
-
-    <p class="hero-tagline">
-      "Direito que protege. Estratégia que transforma.<br>Comprometimento que faz a diferença."
-    </p>
-
-    <a href="#contato" class="hero-cta">Canais de atendimento</a>
+    <p class="areas-desc">Prestamos assessoria jurídica judicial e extrajudicial em diversas áreas do Direito, com atendimento em todo o Brasil.</p>
   </div>
 
-  <div class="scroll-hint">
-    <div class="scroll-line"></div>
+  <div class="areas-grid">
+    <div class="area-card reveal">
+      
+      <svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+        <rect x="2" y="7" width="20" height="14" rx="2"/>
+        <path d="M16 7V5a2 2 0 0 0-4 0v2M8 7V5a2 2 0 0 0-2-2H4"/>
+        <line x1="12" y1="12" x2="12" y2="16"/>
+        <line x1="10" y1="14" x2="14" y2="14"/>
+      </svg>
+      <div class="area-name">Trabalhista</div>
+        <p class="area-desc">Atuação tanto na defesa de reclamantes quanto de reclamadas, em rescisões, horas extras, assédio e demais questões laborais.</p>
+    </div>
+    <div class="area-card reveal">
+      
+      <svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+      </svg>
+      <div class="area-name">Família</div>
+      <p class="area-desc">Divórcio, guarda, alimentos, adoção, reconhecimento de paternidade e demais questões do direito de família.</p>
+    </div>
+    <div class="area-card reveal">
+      
+      <svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="9" y1="15" x2="15" y2="15"/>
+        <line x1="9" y1="11" x2="15" y2="11"/>
+      </svg>
+      <div class="area-name">Sucessões</div>
+      <p class="area-desc">Inventário, testamentos, planejamento sucessório e partilha de bens com segurança jurídica.</p>
+    </div>
+    <div class="area-card reveal">
+      
+      <svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M12 8v4l3 3"/>
+        <path d="M9.5 9.5l1 1"/>
+      </svg>
+      <div class="area-name">Consumidor</div>
+      <p class="area-desc">Proteção ao consumidor, vícios de produtos, cobranças indevidas, negativação indevida e danos morais.</p>
+    </div>
+    <div class="area-card reveal">
+      
+      <svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      <div class="area-name">Imobiliário</div>
+      <p class="area-desc">Compra e venda de imóveis, locação, usucapião, ação possessória e regularização de propriedades.</p>
+    </div>
+    <div class="area-card reveal">
+      
+      <svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      <div class="area-name">Previdenciário</div>
+      <p class="area-desc">Aposentadorias, benefícios por incapacidade, pensão por morte, revisões e concessões junto ao INSS.</p>
+    </div>
+    <div class="area-card reveal">
+      
+      <svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"/>
+        <line x1="8" y1="21" x2="16" y2="21"/>
+        <line x1="12" y1="17" x2="12" y2="21"/>
+      </svg>
+      <div class="area-name">Empresarial</div>
+      <p class="area-desc">Recuperação judicial, Falência, contratos comerciais e compliance.</p>
+    </div>
+    <div class="area-card reveal">
+      
+      <svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="16" y1="13" x2="8" y2="13"/>
+        <line x1="16" y1="17" x2="8" y2="17"/>
+        <polyline points="10 9 9 9 8 9"/>
+      </svg>
+      <div class="area-name">Contratos</div>
+      <p class="area-desc">Elaboração, revisão e análise de contratos civis e empresariais, com foco em segurança e clareza.</p>
+    </div>
+    <div class="area-card reveal">
+      
+      <svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="2" y1="12" x2="22" y2="12"/>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+      </svg>
+      <div class="area-name">Migração</div>
+      <p class="area-desc">Residência permanente, naturalização, regularização migratória e assessoria a estrangeiros no Brasil.</p>
+    </div>
+    <div class="area-card reveal"><svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 21S3 15 3 9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12z"/><path d="M8 12h8m-4-4v8"/></svg><div class="area-name">Direito à Saúde</div><p class="area-desc">Questões jurídicas relacionadas a planos de saúde, negativas de cobertura e acesso a tratamentos.</p></div>
   </div>
 </section>
-
 <section id="sobre">
   <div class="sobre-grid">
     <div class="sobre-image-wrap reveal">
@@ -166,111 +256,6 @@
   </div>
 </section>
 
-<section id="areas">
-  <div class="areas-intro reveal">
-    <div>
-      <div class="section-label">Atuação jurídica</div>
-      <h2 class="section-title">Áreas de <em>Atuação</em></h2>
-    </div>
-    <p class="areas-desc">Prestamos assessoria jurídica judicial e extrajudicial em diversas áreas do Direito, com atendimento em todo o Brasil.</p>
-  </div>
-
-  <div class="areas-grid">
-    <div class="area-card reveal">
-      <div class="area-num">01</div>
-      <svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
-        <rect x="2" y="7" width="20" height="14" rx="2"/>
-        <path d="M16 7V5a2 2 0 0 0-4 0v2M8 7V5a2 2 0 0 0-2-2H4"/>
-        <line x1="12" y1="12" x2="12" y2="16"/>
-        <line x1="10" y1="14" x2="14" y2="14"/>
-      </svg>
-      <div class="area-name">Trabalhista</div>
-        <p class="area-desc">Atuação tanto na defesa de reclamantes quanto de reclamadas, em rescisões, horas extras, assédio e demais questões laborais.</p>
-    </div>
-    <div class="area-card reveal">
-      <div class="area-num">02</div>
-      <svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
-        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-        <circle cx="9" cy="7" r="4"/>
-        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-      </svg>
-      <div class="area-name">Família</div>
-      <p class="area-desc">Divórcio, guarda, alimentos, adoção, reconhecimento de paternidade e demais questões do direito de família.</p>
-    </div>
-    <div class="area-card reveal">
-      <div class="area-num">03</div>
-      <svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-        <polyline points="14 2 14 8 20 8"/>
-        <line x1="9" y1="15" x2="15" y2="15"/>
-        <line x1="9" y1="11" x2="15" y2="11"/>
-      </svg>
-      <div class="area-name">Sucessões</div>
-      <p class="area-desc">Inventário, testamentos, planejamento sucessório e partilha de bens com segurança jurídica.</p>
-    </div>
-    <div class="area-card reveal">
-      <div class="area-num">04</div>
-      <svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
-        <circle cx="12" cy="12" r="10"/>
-        <path d="M12 8v4l3 3"/>
-        <path d="M9.5 9.5l1 1"/>
-      </svg>
-      <div class="area-name">Consumidor</div>
-      <p class="area-desc">Proteção ao consumidor, vícios de produtos, cobranças indevidas, negativação indevida e danos morais.</p>
-    </div>
-    <div class="area-card reveal">
-      <div class="area-num">05</div>
-      <svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
-        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-        <polyline points="9 22 9 12 15 12 15 22"/>
-      </svg>
-      <div class="area-name">Imobiliário</div>
-      <p class="area-desc">Compra e venda de imóveis, locação, usucapião, ação possessória e regularização de propriedades.</p>
-    </div>
-    <div class="area-card reveal">
-      <div class="area-num">06</div>
-      <svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-      </svg>
-      <div class="area-name">Previdenciário</div>
-      <p class="area-desc">Aposentadorias, benefícios por incapacidade, pensão por morte, revisões e concessões junto ao INSS.</p>
-    </div>
-    <div class="area-card reveal">
-      <div class="area-num">07</div>
-      <svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
-        <rect x="2" y="3" width="20" height="14" rx="2"/>
-        <line x1="8" y1="21" x2="16" y2="21"/>
-        <line x1="12" y1="17" x2="12" y2="21"/>
-      </svg>
-      <div class="area-name">Empresarial</div>
-      <p class="area-desc">Recuperação judicial, Falência, contratos comerciais e compliance.</p>
-    </div>
-    <div class="area-card reveal">
-      <div class="area-num">08</div>
-      <svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-        <polyline points="14 2 14 8 20 8"/>
-        <line x1="16" y1="13" x2="8" y2="13"/>
-        <line x1="16" y1="17" x2="8" y2="17"/>
-        <polyline points="10 9 9 9 8 9"/>
-      </svg>
-      <div class="area-name">Contratos</div>
-      <p class="area-desc">Elaboração, revisão e análise de contratos civis e empresariais, com foco em segurança e clareza.</p>
-    </div>
-    <div class="area-card reveal">
-      <div class="area-num">09</div>
-      <svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
-        <circle cx="12" cy="12" r="10"/>
-        <line x1="2" y1="12" x2="22" y2="12"/>
-        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-      </svg>
-      <div class="area-name">Migração</div>
-      <p class="area-desc">Residência permanente, naturalização, regularização migratória e assessoria a estrangeiros no Brasil.</p>
-    </div>
-    <div class="area-card reveal"><div class="area-num">10</div><svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 21S3 15 3 9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12z"/><path d="M8 12h8m-4-4v8"/></svg><div class="area-name">Direito à Saúde</div><p class="area-desc">Questões jurídicas relacionadas a planos de saúde, negativas de cobertura e acesso a tratamentos.</p></div>
-  </div>
-</section>
 <section id="publicacoes" style="padding:5rem 6vw;background:#151515"><div class="section-label">Conteúdo jurídico</div><h2 class="section-title">Publicações e <em>artigos</em></h2><p style="margin:1rem 0 2rem;line-height:1.7">Conheça nossas séries Direito na Cultura Pop e Direito em Modo Gamer, além de conteúdos informativos sobre o Direito brasileiro.</p><div class="areas-grid"><article class="area-card"><div class="section-label">Direito em Modo Gamer</div><h3 class="area-name">The Sims e o Direito Imobiliário</h3><p class="area-desc">Registro de imóveis, construções, locação e conflitos de vizinhança sob a perspectiva do jogo The Sims.</p><a href="/publicacoes/the-sims-direito-imobiliario/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler publicação</a></article><article class="area-card"><div class="section-label">Direito na Cultura Pop</div><h3 class="area-name">Direito fora dos contos de fadas: parte 2</h3><p class="area-desc">Frozen, Mulan, Aladdin, Branca de Neve, Enrolados e Procurando Nemo sob a perspectiva jurídica.</p><a href="/publicacoes/direito-contos-de-fadas-2/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler publicação</a></article><article class="area-card"><div class="section-label">Direito à Saúde</div><h3 class="area-name">Uma Prova de Amor: autonomia e dignidade na saúde</h3><p class="area-desc">Uma reflexão sobre consentimento, direitos da criança e do adolescente e decisões sobre tratamentos médicos.</p><a href="/publicacoes/uma-prova-de-amor-direito-saude/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler publicação</a></article></div><p style="margin-top:2rem"><a href="/publicacoes/" style="color:#d4b572;border-bottom:1px solid #d4b572;padding-bottom:.3rem">Ver todas as publicações</a></p></section>
 <section id="analises" style="padding:5rem 6vw;background:#101010;border-top:1px solid rgba(184,151,74,.25)"><div class="section-label">Editorial jurídico</div><h2 class="section-title">Análises e <em>atualidades jurídicas</em></h2><p style="margin:1rem 0 2rem;line-height:1.7">Alterações normativas, decisões judiciais e artigos técnicos, com fontes oficiais e análise de suas consequências práticas.</p><div class="areas-grid"><article class="area-card"><div class="section-label">Processo Civil e tecnologia</div><h3 class="area-name">Assinatura pelo GOV.BR no PJe: o alcance da Resolução CNJ nº 703/2026</h3><p class="area-desc">O CNJ passou a admitir assinaturas eletrônicas avançadas em procurações e documentos processuais destinados ao PJe. Entenda os limites da medida e os cuidados com a validação.</p><a href="/analises/assinatura-gov-br-pje-resolucao-703-2026/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler análise</a></article><article class="area-card"><div class="section-label">Direito das Sucessões</div><h3 class="area-name">Inventário extrajudicial e ITCMD: o que muda com a Resolução CNJ nº 695/2026</h3><p class="area-desc">A alteração da Resolução nº 35/2007 desvincula a escritura de inventário e partilha do pagamento antecipado do ITCMD, sem eliminar a obrigação tributária.</p><a href="/analises/inventario-extrajudicial-itcmd-resolucao-695-2026/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler análise</a></article></div><p style="margin-top:2rem"><a href="/analises/" style="color:#d4b572;border-bottom:1px solid #d4b572;padding-bottom:.3rem">Ver todas as análises jurídicas</a></p></section>
 <section id="contato">
@@ -366,6 +351,7 @@
   </div>
 </section>
 
+</main>
 <footer>
   <div class="footer-logo">Schmidt Mendes Advocacia</div>
   <div class="footer-copy">© 2026 Schmidt Mendes Advocacia — Todos os direitos reservados</div>
@@ -387,5 +373,25 @@
   </div>
 </footer>
 
+<script>
+const menuButton = document.querySelector('.menu-toggle');
+const navigation = menuButton.closest('nav');
+menuButton.hidden = false;
+navigation.classList.add('interactive');
+function setMenu(open) {
+  navigation.classList.toggle('menu-open', open);
+  menuButton.setAttribute('aria-expanded', String(open));
+}
+menuButton.addEventListener('click', () => setMenu(!navigation.classList.contains('menu-open')));
+navigation.addEventListener('click', event => {
+  if (event.target.closest('a')) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && navigation.classList.contains('menu-open')) {
+    setMenu(false);
+    menuButton.focus();
+  }
+});
+</script>
 </body>
 </html>
