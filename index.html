@@ -118,6 +118,62 @@ a:focus-visible,button:focus-visible,#areas summary:focus-visible{outline:3px so
 @media(max-width:900px){#sobre .sobre-image-wrap{display:block;max-width:340px;margin:auto;width:100%}#curriculo .sobre-image-wrap{display:block;max-width:100%}#publicacoes .areas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){#home{grid-template-columns:1fr;gap:1.5rem;padding:3.4rem 6vw 3rem}#home::before{inset:.5rem}#home h1{font-size:clamp(3.9rem,16vw,6rem)}.home-seal{display:grid;width:8rem;justify-self:end;outline-offset:.3rem;position:absolute;right:7%;bottom:1.5rem;opacity:.17;z-index:-1}.home-actions{align-items:stretch;gap:.65rem}.home-actions a{justify-content:center}.home-credentials{font-size:.72rem}#areas .areas-intro{grid-template-columns:1fr;gap:1rem}#areas .areas-grid,#publicacoes .areas-grid,#analises .areas-grid{grid-template-columns:1fr}#areas summary.area-name{min-height:66px}.sobre-stats{gap:1rem}#curriculo .sobre-image-wrap{flex:0 1 260px!important}.contato-wrap{gap:2rem}footer{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* Acabamento visual da página inicial */
+#home {
+  background:
+    radial-gradient(ellipse at 76% 42%, #99456366, transparent 43%),
+    linear-gradient(119deg, #24101b, #501c35 63%, #321421);
+  align-items: center;
+}
+#home h1 { line-height: .91; }
+.home-seal {
+  border-color: #dab67a99;
+  background: radial-gradient(circle at 40% 28%, #75334d, #2c1422 76%);
+}
+.home-actions .contact-action:hover { background: #ffe4b6; }
+.home-actions a:not(.contact-action):hover { background: #ffffff14; color: #fff3e5; }
+.home-credentials {
+  margin-top: 1.65rem;
+}
+#areas {
+  background: radial-gradient(ellipse at 12% 0%, #562740, transparent 65%), #21111b;
+}
+#areas details.area-card {
+  background: #352030;
+  border: 1px solid #b9839559;
+  box-shadow: none;
+}
+#areas details.area-card::before { display: none; }
+#areas details.area-card:hover,
+#areas details.area-card[open] {
+  background: #4a283d;
+  border-color: #e4bb7c;
+}
+#sobre {
+  background: radial-gradient(ellipse at 12% 40%, #6d334855, transparent 60%), #2c1624;
+}
+.sobre-frame {
+  padding: .65rem;
+  box-shadow: 0 18px 45px #17091255;
+}
+#publicacoes article.area-card,
+#analises article.area-card {
+  background: linear-gradient(145deg, #59334a, #342030);
+  border-top-width: 1px;
+}
+#publicacoes article a:hover,
+#analises article a:hover {
+  text-decoration-thickness: 2px;
+}
+@media (max-width: 650px) {
+  #home h1 { font-size: clamp(3.5rem, 15vw, 5.5rem); }
+  .home-actions { flex-direction: column; align-items: stretch; max-width: 24rem; }
+  .home-actions a { min-height: 48px; }
+  nav.interactive .nav-links { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .2rem .65rem; }
+  nav.interactive:not(.menu-open) .nav-links { display: none !important; }
+  nav.interactive .nav-links a { display: flex; padding-inline: .65rem; border-radius: .35rem; background: #ffffff0a; }
+}
 </style>
 </head>
 <body>
@@ -159,15 +215,15 @@ a:focus-visible,button:focus-visible,#areas summary:focus-visible{outline:3px so
 <main id="principal">
 <section id="home">
   <div class="home-copy">
-    <p class="home-kicker">Advocacia em todo o Brasil</p>
+    <p class="home-kicker">Atendimento em todo o Brasil</p>
     <h1>Schmidt<br><em>Mendes</em></h1>
     <p class="home-brand-sub">Advocacia</p>
-    <p class="home-intro">Atendimento jurídico para pessoas, famílias e empresas. Converse com a equipe sobre o seu caso.</p>
+    <p class="home-intro">Assessoria jurídica judicial e extrajudicial para pessoas, famílias e empresas.</p>
     <div class="home-actions">
       <a class="contact-action" href="https://wa.me/5511991255327">Falar pelo WhatsApp <span aria-hidden="true">↗</span></a>
       <a href="#areas">Ver áreas de atuação <span aria-hidden="true">↓</span></a>
     </div>
-    <div class="home-credentials"><span>OAB/SP 66.867</span><span>Atendimento em todo o Brasil</span></div>
+    <div class="home-credentials"><span>OAB/SP 66.867</span></div>
   </div>
   <div class="home-seal" aria-hidden="true"><img src="assets/Gemini_Generated_Image_hbgyanhbgyanhbgy-removebg-preview.png" alt=""></div>
 </section>
@@ -228,7 +284,7 @@ a:focus-visible,button:focus-visible,#areas summary:focus-visible{outline:3px so
     <div class="sobre-image-wrap reveal">
       <div class="sobre-frame">
         <div class="sobre-placeholder">
-          <img class="sobre-photo" src="assets/Image Editing (2).png" alt="Foto da Advogada" style="width:100%;height:100%;object-fit:cover;display:block;">
+          <img class="sobre-photo" src="assets/Image Editing (2).png" alt="Dra. Sabrina Mendes" style="width:100%;height:100%;object-fit:cover;display:block;">
         </div>
       </div>
       <div class="sobre-badge">OAB/SP 66.867
