@@ -174,6 +174,47 @@ a:focus-visible,button:focus-visible,#areas summary:focus-visible{outline:3px so
   nav.interactive:not(.menu-open) .nav-links { display: none !important; }
   nav.interactive .nav-links a { display: flex; padding-inline: .65rem; border-radius: .35rem; background: #ffffff0a; }
 }
+/* Destaque de cálculos jurídicos na página inicial */
+#calculos {
+  background: #261521;
+}
+.calculos-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .75fr);
+  max-width: 1200px;
+  margin: auto;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 100% 0%, #69314c, transparent 72%), #392034;
+  border: 1px solid #e6be8166;
+  border-radius: 18px;
+}
+.calculos-copy {
+  align-self: center;
+  padding: clamp(1.5rem, 5vw, 4.5rem);
+}
+.calculos-copy .section-title { margin-bottom: 1.35rem; }
+.calculos-copy p {
+  max-width: 34rem;
+  margin-bottom: .85rem;
+  color: #f3e2e6;
+}
+.calculos-copy .home-actions { align-items: stretch; }
+.calculos-portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 460px;
+  object-fit: cover;
+  object-position: center 32%;
+}
+@media (max-width: 700px) {
+  .calculos-feature { grid-template-columns: 1fr; }
+  .calculos-portrait {
+    height: auto;
+    max-height: 350px;
+    aspect-ratio: 5 / 4;
+  }
+}
 </style>
 </head>
 <body>
@@ -230,6 +271,17 @@ a:focus-visible,button:focus-visible,#areas summary:focus-visible{outline:3px so
   </div>
   <div class="home-seal" aria-hidden="true"><img src="assets/Gemini_Generated_Image_hbgyanhbgyanhbgy-removebg-preview.png" alt=""></div>
 </section>
+<section id="calculos" aria-labelledby="calculos-titulo">
+  <div class="calculos-feature">
+    <div class="calculos-copy">
+      <h2 id="calculos-titulo" class="section-title">Cálculos <em>jurídicos</em></h2>
+      <p><strong>Sabrina Mendes, advogada especialista em cálculos trabalhistas.</strong></p>
+      <p>Elaboração, liquidação e revisão de cálculos para advogados, escritórios, pessoas e empresas, com atendimento em todo o Brasil.</p>
+      <div class="home-actions"><a class="contact-action" href="/calculos-juridicos/">Conheça os serviços de cálculos</a></div>
+    </div>
+    <img class="calculos-portrait" src="/assets/sabrina-mendes-calculos.webp" alt="Dra. Sabrina Mendes" width="1122" height="1402" loading="lazy" decoding="async">
+  </div>
+</section>
 <section id="areas">
   <div class="areas-intro reveal">
     <div>
@@ -282,14 +334,7 @@ a:focus-visible,button:focus-visible,#areas summary:focus-visible{outline:3px so
     </details>
   </div>
 </section>
-<section id="calculos" style="background:linear-gradient(120deg,#542039,#2d1927);border-block:1px solid #b9839559">
-<div style="max-width:1200px;margin:auto">
-<div class="section-label">Cálculos jurídicos</div>
-<h2 class="section-title">Cálculos com <em>conhecimento jurídico</em></h2>
-<p style="max-width:760px;color:#f1e0e5;line-height:1.8;font-size:1rem">Sabrina Mendes é advogada especialista em cálculos trabalhistas. Elaboração, liquidação e revisão de cálculos para advogados, escritórios, pessoas e empresas, com atendimento em todo o Brasil.</p>
-<div class="home-actions"><a class="contact-action" href="/calculos-juridicos/">Conheça os serviços de cálculos <span aria-hidden="true">↗</span></a></div>
-</div>
-</section>
+
 <section id="sobre">
   <div class="sobre-grid">
     <div class="sobre-image-wrap reveal">
