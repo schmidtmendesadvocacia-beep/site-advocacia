@@ -27,7 +27,7 @@ revoke all on function public.portal_is_client() from public,anon;
 grant execute on function public.portal_is_client() to authenticated;
 
 create policy profile_self on public.access_profiles for select to authenticated
-using (user_id=(select auth.uid()) and active);
+using (user_id=(select auth.uid()) and active and coalesce((select auth.jwt()->>'aal'),'')='aal2');
 create policy profile_admin on public.access_profiles for select to authenticated
 using ((select public.portal_is_admin()));
 
@@ -61,8 +61,55 @@ create policy publication_admin_insert on public.client_publications for insert 
 create policy publication_admin_update on public.client_publications for update to authenticated using ((select public.portal_is_admin())) with check ((select public.portal_is_admin()) and exists(select 1 from public.access_profiles p where p.user_id=client_id and p.role='client'));
 create policy publication_admin_delete on public.client_publications for delete to authenticated using ((select public.portal_is_admin()));
 create policy publication_client_read on public.client_publications for select to authenticated using (visibility='published' and client_id=(select auth.uid()) and (select public.portal_is_client()));
-create function public.portal_touch_publication() returns trigger language plpgsql set search_path='' as $$ begin new.updated_at=now(); return new; end $$;
+create function public.portal_touch_publication() returns trigger language plpgsql set search_path='' as $ begin if new.client_id is distinct from old.client_id then raise exception 'O destinatário não pode ser alterado; crie outro registro.' using errcode='23514'; end if; new.updated_at=now(); return new; end $;
 create trigger publication_touch before update on public.client_publications for each row execute function public.portal_touch_publication();
+
+-- Auditoria de mutações, sem copiar conteúdo, títulos, documentos ou senhas.
+create schema if not exists portal_private;
+revoke all on schema portal_private from public,anon,authenticated;
+create table portal_private.audit_events(
+ id bigint generated always as identity primary key,
+ occurred_at timestamptz not null default clock_timestamp(),
+ actor_id uuid,
+ target_id uuid not null,
+ client_id uuid,
+ action text not null check(action in ('publication_insert','publication_update','publication_delete','profile_update')),
+ old_visibility text,
+ new_visibility text
+);
+alter table portal_private.audit_events enable row level security;
+revoke all on portal_private.audit_events from public,anon,authenticated;
+create function portal_private.audit_publication() returns trigger
+language plpgsql security definer set search_path='' as $
+begin
+ if tg_op='DELETE' then
+ insert into portal_private.audit_events(actor_id,target_id,client_id,action,old_visibility)
+ values(auth.uid(),old.id,old.client_id,'publication_delete',old.visibility);
+ return old;
+ elsif tg_op='UPDATE' then
+ insert into portal_private.audit_events(actor_id,target_id,client_id,action,old_visibility,new_visibility)
+ values(auth.uid(),new.id,new.client_id,'publication_update',old.visibility,new.visibility);
+ else
+ insert into portal_private.audit_events(actor_id,target_id,client_id,action,new_visibility)
+ values(auth.uid(),new.id,new.client_id,'publication_insert',new.visibility);
+ end if;
+ return new;
+end $;
+revoke all on function portal_private.audit_publication() from public,anon,authenticated;
+create trigger publication_audit after insert or update or delete on public.client_publications
+for each row execute function portal_private.audit_publication();
+create function portal_private.audit_profile() returns trigger
+language plpgsql security definer set search_path='' as $
+begin
+ if old.active is distinct from new.active or old.role is distinct from new.role then
+ insert into portal_private.audit_events(actor_id,target_id,client_id,action,old_visibility,new_visibility)
+ values(auth.uid(),new.user_id,new.user_id,'profile_update',old.role||':'||old.active::text,new.role||':'||new.active::text);
+ end if;
+ return new;
+end $;
+revoke all on function portal_private.audit_profile() from public,anon,authenticated;
+create trigger profile_audit after update on public.access_profiles for each row execute function portal_private.audit_profile();
+
 commit;
 -- Criar perfis e usuários apenas por administração confiável. Cadastro público desativado.
 -- AAL2 exigido para ler ou alterar publicações. Nenhuma chave secreta no site.
