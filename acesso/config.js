@@ -1,2 +1,1 @@
-// Configuração pública; jamais inserir segredo, senha ou chave service_role.
-window.ACCESS_CONFIG=Object.freeze({enabled:false,url:"",publishableKey:""});
+window.ACCESS_CONFIG=Object.freeze({"enabled":true,"url":"https://sgulnikixsfyxtchzcrn.supabase.co","publishableKey":"sb_publishable_BkM3ac8GNhGczN0wfHefWA_mf79X-qZ","pilot":true});
