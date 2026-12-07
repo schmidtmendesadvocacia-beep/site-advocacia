@@ -61,7 +61,7 @@ create policy publication_admin_insert on public.client_publications for insert 
 create policy publication_admin_update on public.client_publications for update to authenticated using ((select public.portal_is_admin())) with check ((select public.portal_is_admin()) and exists(select 1 from public.access_profiles p where p.user_id=client_id and p.role='client'));
 create policy publication_admin_delete on public.client_publications for delete to authenticated using ((select public.portal_is_admin()));
 create policy publication_client_read on public.client_publications for select to authenticated using (visibility='published' and client_id=(select auth.uid()) and (select public.portal_is_client()));
-create function public.portal_touch_publication() returns trigger language plpgsql set search_path='' as $$ begin new.updated_at=now(); return new; end $$;
+create function public.portal_touch_publication() returns trigger language plpgsql set search_path='' as $ begin if new.client_id is distinct from old.client_id then raise exception 'O destinatário não pode ser alterado; crie outro registro.' using errcode='23514'; end if; new.updated_at=now(); return new; end $;
 create trigger publication_touch before update on public.client_publications for each row execute function public.portal_touch_publication();
 
 -- Auditoria de mutações, sem copiar conteúdo, títulos, documentos ou senhas.
