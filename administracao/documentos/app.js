@@ -1,0 +1,49 @@
+"use strict";
+const $=id=>document.getElementById(id);
+const templates={
+"Inventário":["Certidão de óbito","Documentos dos herdeiros","Certidões de estado civil","Matrículas dos imóveis","Documentação de veículos","Comprovantes bancários","Relação de dívidas"],
+"Usucapião":["Documentos pessoais","Matrícula atualizada","Planta e memorial descritivo","Comprovantes de posse","IPTU e contas de consumo","Certidões pertinentes","Ata notarial, quando cabível"],
+"Reclamação trabalhista":["CTPS","Contrato de trabalho","Contracheques","Registros de jornada","TRCT","Extrato FGTS","Normas coletivas","Comprovantes de pagamento"],
+"Cálculos trabalhistas":["Decisão e título executivo","Contracheques","Cartões de ponto","Histórico salarial","Parâmetros de liquidação","Normas coletivas","Comprovantes de depósitos"],
+"Divórcio e partilha":["Documentos pessoais","Certidão de casamento","Pacto antenupcial, se houver","Documentação de bens e dívidas"],
+"Alimentos e guarda":["Documentos pessoais","Certidões dos filhos","Comprovantes de renda","Comprovantes de despesas","Decisões ou acordos anteriores"],
+"Direito da saúde":["Contrato do plano","Carteirinha","Relatório médico","Prescrição","Negativa de cobertura","Protocolos"],
+"Consumidor e bancário":["Contrato ou nota fiscal","Comprovantes de pagamento","Extratos pertinentes","Protocolos","Comunicações"],
+"Previdenciário":["Documentos pessoais","CNIS","CTPS","Comprovantes de contribuições","Decisão administrativa"],
+"Contratos e imobiliário":["Contrato e aditivos","Matrícula pertinente","Comprovantes de pagamento","Notificações"],
+"Personalizado":[]
+};
+let token=null,user=null,records=[],selected=null,dirty=false,timer=null,epoch=0,busy=false;
+const cfg=window.DOCUMENT_ADMIN_CONFIG||{};
+const ready=cfg.enabled===true && /^https:\/\/[a-z0-9]+\.supabase\.co$/.test(cfg.url||"") && /^sb_publishable_[A-Za-z0-9_-]+$/.test(cfg.publishableKey||"");
+function status(s){$("feedback").textContent=s}
+function node(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+function lock(){epoch++;clearTimeout(timer);token=null;user=null;records=[];selected=null;dirty=false;$("desk").hidden=true;$("login").hidden=false;$("editor").hidden=true;$("cases").replaceChildren();$("items").replaceChildren();$("caseTitle").textContent="";$("caseMeta").textContent="";$("notes").value="";$("account").textContent="";$("newcase").reset();$("additem").reset();$("search").value="";$("printarea").replaceChildren();$("printarea").hidden=true;$("loginform").reset()}
+function idle(){clearTimeout(timer);if(token)timer=setTimeout(()=>{lock();status("Sessão encerrada por inatividade. Entre novamente.")},10*60*1000)}
+["pointerdown","keydown"].forEach(e=>document.addEventListener(e,idle,{passive:true}));
+async function api(path,{method="GET",body,auth=true,representation=false}={}){
+const id=epoch;const headers={apikey:cfg.publishableKey,Accept:"application/json"};if(auth){if(!token)throw Error("Sessão encerrada.");headers.Authorization="Bearer "+token}if(body!==undefined)headers["Content-Type"]="application/json";if(representation)headers.Prefer="return=representation";
+const res=await fetch(cfg.url+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),credentials:"omit",cache:"no-store",referrerPolicy:"no-referrer",redirect:"error"});
+if(epoch!==id)throw Error("Sessão encerrada.");
+if(!res.ok){if(auth&&(res.status===401||res.status===403)){lock();throw Error("Acesso não autorizado. Entre novamente.")}throw Error("Não foi possível concluir a operação. Confira o acesso e tente novamente.")}
+return res.status===204?null:res.json()
+}
+async function run(fn){if(busy)return;busy=true;try{await fn()}catch(e){status(e.message||"Operação não concluída.")}finally{busy=false}}
+function warnDirty(){return !dirty||confirm("Descartar alterações ainda não salvas?")}
+function renderList(){const q=$("search").value.trim().toLocaleLowerCase("pt-BR");const list=$("cases");list.replaceChildren();for(const r of records){if(![r.client_label,r.reference,r.kind].join(" ").toLocaleLowerCase("pt-BR").includes(q))continue;const b=node("button",r.client_label+" · "+r.kind,"case secondary");b.type="button";b.setAttribute("aria-pressed",String(selected?.id===r.id));b.addEventListener("click",()=>{if(busy||!warnDirty())return;selected=JSON.parse(JSON.stringify(r));dirty=false;renderEditor();renderList()});list.append(b)}if(!list.childElementCount)list.append(node("p","Nenhum checklist encontrado.","muted"))}
+function progress(){const n=selected.items.length;const done=selected.items.filter(x=>x.received===true).length;$("progress").max=n||1;$("progress").value=done;$("count").textContent=done+" de "+n+" documentos recebidos"}
+function renderEditor(){if(!selected){$("editor").hidden=true;return}$("editor").hidden=false;$("caseTitle").textContent=selected.client_label;$("caseMeta").textContent=[selected.kind,selected.reference].filter(Boolean).join(" · ");$("notes").value=selected.notes||"";const items=$("items");items.replaceChildren();selected.items.forEach((it,i)=>{const row=node("div",null,"row");const label=node("label",null,"check grow");const box=node("input");box.type="checkbox";box.checked=it.received===true;box.addEventListener("change",()=>{it.received=box.checked;dirty=true;progress()});label.append(box,node("span",it.label));const remove=node("button","Remover","secondary");remove.type="button";remove.addEventListener("click",()=>{if(!confirm("Remover este item da lista?"))return;selected.items.splice(i,1);dirty=true;renderEditor()});row.append(label,remove);items.append(row)});progress()}
+async function refresh(){records=await api("/rest/v1/document_checklists?select=*&order=created_at.desc");renderList()}
+function persistNotes(){if(selected)selected.notes=$("notes").value}
+if(ready){$("activation").textContent="Acesso exclusivo a contas autorizadas. Não compartilhe sua senha.";$("loginform").hidden=false}
+Object.keys(templates).forEach(k=>{const o=node("option",k);o.value=k;$("kind").append(o)});
+$("loginform").addEventListener("submit",e=>{e.preventDefault();if(!ready)return;run(async()=>{const f=new FormData(e.currentTarget);const password=String(f.get("password"));$("loginform").querySelector('[name=password]').value="";const s=await api("/auth/v1/token?grant_type=password",{method:"POST",auth:false,body:{email:String(f.get("email")).trim(),password}});token=s.access_token;user=s.user;try{const allowed=await api("/rest/v1/document_admin_users?select=user_id");if(!allowed.some(a=>a.user_id===user.id))throw Error("Esta conta não está autorizada.");await refresh();$("login").hidden=true;$("desk").hidden=false;$("account").textContent=user.email||"Conta autorizada";status("Acesso autorizado.");idle()}catch(e){lock();throw e}})});
+$("logout").addEventListener("click",()=>{if(!warnDirty())return;const previous=token;lock();if(previous)fetch(cfg.url+"/auth/v1/logout",{method:"POST",headers:{apikey:cfg.publishableKey,Authorization:"Bearer "+previous},credentials:"omit",referrerPolicy:"no-referrer"}).catch(()=>{});status("Sessão encerrada.")});
+$("search").addEventListener("input",renderList);
+$("newcase").addEventListener("submit",e=>{e.preventDefault();if(!token||!warnDirty())return;const f=new FormData(e.currentTarget);const client=String(f.get("client")).trim(),kind=String(f.get("kind"));if(!client||!Object.hasOwn(templates,kind))return;run(async()=>{const created=await api("/rest/v1/document_checklists",{method:"POST",representation:true,body:{client_label:client,reference:String(f.get("reference")).trim(),kind,items:templates[kind].map(label=>({label,received:false}))}});selected=created[0];dirty=false;$("newcase").reset();await refresh();renderEditor();renderList();status("Checklist criado.")})});
+$("notes").addEventListener("input",()=>{persistNotes();dirty=true});
+$("additem").addEventListener("submit",e=>{e.preventDefault();if(!selected)return;const label=String(new FormData(e.currentTarget).get("item")).trim();if(!label||selected.items.length>=200)return;selected.items.push({label,received:false});dirty=true;$("additem").reset();renderEditor()});
+$("save").addEventListener("click",()=>{if(!selected||!token)return;run(async()=>{persistNotes();const id=selected.id;const saved=await api("/rest/v1/document_checklists?id=eq."+encodeURIComponent(id),{method:"PATCH",representation:true,body:{items:selected.items,notes:selected.notes}});if(!saved.length)throw Error("Registro não localizado ou acesso revogado.");selected=saved[0];dirty=false;await refresh();renderEditor();status("Alterações salvas.")})});
+$("remove").addEventListener("click",()=>{if(!selected||!token||!confirm("Excluir permanentemente este checklist?"))return;run(async()=>{const deleted=await api("/rest/v1/document_checklists?id=eq."+encodeURIComponent(selected.id),{method:"DELETE",representation:true});if(!deleted.length)throw Error("Registro não localizado ou acesso revogado.");selected=null;dirty=false;await refresh();renderEditor();status("Checklist excluído.")})});
+$("request").addEventListener("click",()=>{if(!selected||!token)return;const p=$("printarea");p.replaceChildren(node("h1","Schmidt Mendes Advocacia"),node("p","OAB/SP 66.867"),node("h2","Solicitação de documentos"),node("p","Para dar continuidade ao atendimento, solicitamos os seguintes documentos:"));const list=node("ul");selected.items.filter(i=>!i.received).forEach(i=>list.append(node("li",i.label)));if(!list.childElementCount)list.append(node("li","Nenhuma pendência registrada."));p.append(list,node("p","Entre em contato com o escritório para confirmar a forma adequada de envio."));p.hidden=false;window.print()});window.addEventListener("afterprint",()=>{$("printarea").hidden=true;$("printarea").replaceChildren()});
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
