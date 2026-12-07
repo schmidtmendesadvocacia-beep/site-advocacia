@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "reviewed": "2026-12-07",
+  "coverage": "parcial",
+  "sources": {
+    "TJSP": [
+      "https://www.tjsp.jus.br/atc/dejesp/consultaSimples.do?cdCaderno=10&cdVolume=4334&nuDiario=4334&nuSeqpagina=2",
+      "https://esaj.tjsp.jus.br/gcn-frontend-vue/legislacao/find/246161",
+      "https://www.tjsp.jus.br/CanaisComunicacao/Feriados/ExpedienteForense"
+    ],
+    "TJRJ": [
+      "https://www.tjrj.jus.br/web/portal-conhecimento/noticias/noticia/-/visualizar-conteudo/5736540/177451389"
+    ],
+    "TJRS": [
+      "https://www.tjrs.jus.br/"
+    ],
+    "CNJ": [
+      "https://atos.cnj.jus.br/atos/detalhar/7181",
+      "https://atos.cnj.jus.br/atos/detalhar/4509"
+    ]
+  },
+  "events": [
+    {
+      "court": "TJSP",
+      "start": "2026-02-16",
+      "end": "2026-02-16",
+      "type": "closed",
+      "label": "Carnaval",
+      "source": "https://www.tjsp.jus.br/atc/dejesp/consultaSimples.do?cdCaderno=10&cdVolume=4334&nuDiario=4334&nuSeqpagina=2"
+    },
+    {
+      "court": "TJSP",
+      "start": "2026-02-17",
+      "end": "2026-02-17",
+      "type": "closed",
+      "label": "Carnaval",
+      "source": "https://www.tjsp.jus.br/atc/dejesp/consultaSimples.do?cdCaderno=10&cdVolume=4334&nuDiario=4334&nuSeqpagina=2"
+    },
+    {
+      "court": "TJSP",
+      "start": "2026-04-02",
+      "end": "2026-04-02",
+      "type": "closed",
+      "label": "Endoenças",
+      "source": "https://www.tjsp.jus.br/atc/dejesp/consultaSimples.do?cdCaderno=10&cdVolume=4334&nuDiario=4334&nuSeqpagina=2"
+    },
+    {
+      "court": "TJSP",
+      "start": "2026-04-03",
+      "end": "2026-04-03",
+      "type": "closed",
+      "label": "Sexta-feira da Paixão",
+      "source": "https://www.tjsp.jus.br/atc/dejesp/consultaSimples.do?cdCaderno=10&cdVolume=4334&nuDiario=4334&nuSeqpagina=2"
+    },
+    {
+      "court": "TJSP",
+      "start": "2026-04-20",
+      "end": "2026-04-20",
+      "type": "closed",
+      "label": "Suspensão do expediente",
+      "source": "https://www.tjsp.jus.br/atc/dejesp/consultaSimples.do?cdCaderno=10&cdVolume=4334&nuDiario=4334&nuSeqpagina=2"
+    },
+    {
+      "court": "TJSP",
+      "start": "2026-06-04",
+      "end": "2026-06-04",
+      "type": "closed",
+      "label": "Corpus Christi",
+      "source": "https://www.tjsp.jus.br/atc/dejesp/consultaSimples.do?cdCaderno=10&cdVolume=4334&nuDiario=4334&nuSeqpagina=2"
+    },
+    {
+      "court": "TJSP",
+      "start": "2026-06-05",
+      "end": "2026-06-05",
+      "type": "closed",
+      "label": "Suspensão do expediente",
+      "source": "https://www.tjsp.jus.br/atc/dejesp/consultaSimples.do?cdCaderno=10&cdVolume=4334&nuDiario=4334&nuSeqpagina=2"
+    },
+    {
+      "court": "TJSP",
+      "start": "2026-07-09",
+      "end": "2026-07-09",
+      "type": "closed",
+      "label": "Data Magna de SP",
+      "source": "https://www.tjsp.jus.br/atc/dejesp/consultaSimples.do?cdCaderno=10&cdVolume=4334&nuDiario=4334&nuSeqpagina=2"
+    },
+    {
+      "court": "TJSP",
+      "start": "2026-07-10",
+      "end": "2026-07-10",
+      "type": "closed",
+      "label": "Suspensão do expediente",
+      "source": "https://www.tjsp.jus.br/atc/dejesp/consultaSimples.do?cdCaderno=10&cdVolume=4334&nuDiario=4334&nuSeqpagina=2"
+    },
+    {
+      "court": "TJSP",
+      "start": "2026-12-07",
+      "end": "2026-12-07",
+      "type": "closed",
+      "label": "Suspensão do expediente",
+      "source": "https://www.tjsp.jus.br/atc/dejesp/consultaSimples.do?cdCaderno=10&cdVolume=4334&nuDiario=4334&nuSeqpagina=2"
+    },
+    {
+      "court": "TJSP",
+      "start": "2026-12-08",
+      "end": "2026-12-08",
+      "type": "closed",
+      "label": "Dia da Justiça",
+      "source": "https://www.tjsp.jus.br/atc/dejesp/consultaSimples.do?cdCaderno=10&cdVolume=4334&nuDiario=4334&nuSeqpagina=2"
+    },
+    {
+      "court": "TJSP",
+      "start": "2026-10-30",
+      "end": "2026-10-30",
+      "type": "closed",
+      "label": "Dia do servidor público (transferido)",
+      "source": "https://esaj.tjsp.jus.br/gcn-frontend-vue/legislacao/find/246161"
+    },
+    {
+      "court": "CNJ",
+      "start": "2026-11-12",
+      "end": "2026-11-13",
+      "type": "suspend",
+      "label": "Portaria CNJ 551/2026 (confira incidência no processo)",
+      "source": "https://atos.cnj.jus.br/atos/detalhar/7181"
+    }
+  ],
+  "notes": "Apenas atos gerais selecionados. Não cobre todos os atos extraordinários, feriados locais, indisponibilidades, modalidades especiais ou calendários anuais. Nenhuma cobertura é certificada."
+}
