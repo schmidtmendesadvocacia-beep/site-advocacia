@@ -1,0 +1,17 @@
+(function(root){
+"use strict";
+const DAY=86400000,iso=d=>new Date(d).toISOString().slice(0,10),parse=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s))throw Error("Data inválida.");const d=Date.parse(s+"T00:00:00Z");if(!Number.isFinite(d)||iso(d)!==s||s<"2000-01-01"||s>"2099-12-31")throw Error("Data inválida ou fora de 2000–2099.");return d};
+const holidays={"01-01":"Confraternização Universal","04-21":"Tiradentes","05-01":"Dia do Trabalho","09-07":"Independência","10-12":"Nossa Senhora Aparecida","11-02":"Finados","11-15":"Proclamação da República","11-20":"Consciência Negra (desde 2024)","12-25":"Natal"};
+function calculate(o){
+const n=Number(o.days);if(!Number.isInteger(n)||n<1||n>365)throw Error("Informe de 1 a 365 dias.");if(!["CPC","CLT"].includes(o.regime))throw Error("Regime não implementado.");if(!["publication","availability","excluded","first"].includes(o.mode))throw Error("Modalidade não implementada.");
+const events=(o.events||[]).filter(e=>e.court===o.court||(e.court==="CNJ"&&o.court!=="STF"));const manual=o.manual||[];const rows=[],years=new Set();function reasons(d,publication=false){const s=iso(d),md=s.slice(5),dow=new Date(d).getUTCDay(),out=[];years.add(s.slice(0,4));if(dow===0||dow===6)out.push("Fim de semana");if(holidays[md]&&(md!=="11-20"||s>="2024-01-01"))out.push(holidays[md]);if(publication){if(md>="12-20"||md<="01-06")out.push("Recesso: expediente a confirmar");}else if(md>="12-20"||md<="01-20")out.push("Suspensão legal de 20/12 a 20/01");for(const e of events)if(s>=e.start&&s<=e.end&&(e.type==="closed"||(!publication&&e.type==="suspend")))out.push(e.label);for(const e of manual)if(s>=e.start&&s<=e.end&&(e.type==="closed"||(!publication&&e.type==="suspend")))out.push(e.label);return out}
+function check(d){if(d>parse("2099-12-31")||rows.length>1800)throw Error("Intervalo fora dos limites da calculadora.");}
+let date=parse(o.date),pub=null;
+if(o.mode==="availability"){date+=DAY;while(reasons(date,true).length){check(date);rows.push({date:iso(date),status:"Antes da publicação",reason:reasons(date,true).join("; ")});date+=DAY}pub=iso(date);rows.push({date:pub,status:"Publicação estimada",reason:"Primeiro dia de expediente estimado"});date+=DAY}
+else if(o.mode==="first"){/* data incluída */}
+else {if(o.mode==="publication"){pub=iso(date);if(reasons(date,true).length)throw Error("A data informada coincide com dia sem expediente estimado. Confira a publicação ou use termo inicial manual.");}date+=DAY}
+let count=0;while(count<n){check(date);const why=reasons(date);if(!why.length)count++;rows.push({date:iso(date),status:why.length?"Não contado":String(count)+"º dia útil",reason:why.join("; ")});if(count===n)break;date+=DAY}
+let due=iso(date);const ext=o.extensions||[];for(let i=0;i<370;i++){if(!ext.includes(due))break;rows.push({date:due,status:"Vencimento prorrogado",reason:"Data de vencimento indicada manualmente"});date+=DAY;while(reasons(date).length){check(date);rows.push({date:iso(date),status:"Não contado",reason:reasons(date).join("; ")});date+=DAY}due=iso(date);rows.push({date:due,status:"Novo vencimento estimado",reason:"Próximo dia útil estimado"});}return {due,pub,rows,years:[...years]};
+}
+root.PrazoLegal={calculate,parse};
+})(typeof globalThis!=="undefined"?globalThis:window);
