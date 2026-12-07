@@ -68,6 +68,7 @@ set local role authenticated;
 do $$ declare n int; begin
  if (select count(*) from public.client_publications)<>4 then raise exception 'FALHA: perfil administrativo'; end if;
  begin update public.client_publications set visibility='published' where title='TESTE INTERNO'; raise exception 'FALHA: publicou anotação interna'; exception when check_violation then null; end;
+ begin update public.client_publications set client_id=current_setting('portal.test.b')::uuid where title='TESTE A'; raise exception 'FALHA: alteração de destinatário'; exception when check_violation then null; end;
  update public.client_publications set visibility='draft' where title='TESTE A'; get diagnostics n=row_count;
  if n<>1 then raise exception 'FALHA: retirada administrativa'; end if;
  perform public.portal_set_client_active(current_setting('portal.test.b')::uuid,false);
