@@ -230,44 +230,6 @@ a:focus-visible,button:focus-visible,#areas summary:focus-visible{outline:3px so
     aspect-ratio: 5 / 4;
   }
 }
-
-/* Canais de atendimento junto às áreas de atuação */
-.areas-with-contact {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: clamp(1rem, 3vw, 2.25rem);
-  align-items: start;
-}
-.areas-contact {
-  padding: clamp(1.1rem, 2.5vw, 1.8rem);
-  border: 1px solid #d9af74;
-  border-radius: 14px;
-  background: radial-gradient(ellipse at top right, #743751, transparent 80%), #392034;
-}
-.areas-contact h3 {
-  margin: 0 0 1rem;
-  color: #fff3e5;
-  font: 600 2rem/1.05 'Cormorant Garamond', Georgia, serif;
-}
-.areas-contact a {
-  display: block;
-  margin-top: .65rem;
-  padding: .65rem .8rem;
-  min-height: 44px;
-  border: 1px solid #edcc8f55;
-  border-radius: 6px;
-  color: #ffe2ae;
-  font-size: .84rem;
-  font-weight: 600;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-.areas-contact a:hover { text-decoration: underline; }
-.areas-contact a span { display: block; font-size: .8rem; font-weight: 400; }
-.areas-contact .areas-whatsapp { background: #f0cf95; color: #321422; }
-@media (max-width: 930px) {
-  .areas-with-contact { grid-template-columns: minmax(0, 1fr); }
-}
 </style>
 </head>
 <body>
@@ -344,7 +306,6 @@ a:focus-visible,button:focus-visible,#areas summary:focus-visible{outline:3px so
     <p class="areas-desc">Prestamos assessoria jurídica judicial e extrajudicial em diversas áreas do Direito, com atendimento em todo o Brasil.</p>
   </div>
 
-  <div class="areas-with-contact">
   <div class="areas-grid">
     <details class="area-card">
       <summary class="area-name">Direito do Trabalho</summary>
@@ -386,13 +347,6 @@ a:focus-visible,button:focus-visible,#areas summary:focus-visible{outline:3px so
       <summary class="area-name">Direito da Saúde</summary>
       <p class="area-desc">Questões jurídicas relacionadas a planos de saúde, negativas de cobertura e acesso a tratamentos.</p>
     </details>
-  </div>
-  <aside class="areas-contact" aria-labelledby="areas-contact-title">
-    <h3 id="areas-contact-title">Canais de atendimento</h3>
-    <a class="areas-whatsapp" href="https://wa.me/5511991255327">WhatsApp <span>(11) 99125-5327</span></a>
-    <a href="mailto:escritorio@schmidtmendes.adv.br">E-mail <span>escritorio@schmidtmendes.adv.br</span></a>
-    <a href="#contato">Formulário de contato</a>
-  </aside>
   </div>
 </section>
 
