@@ -230,6 +230,62 @@ a:focus-visible,button:focus-visible,#areas summary:focus-visible{outline:3px so
     aspect-ratio: 5 / 4;
   }
 }
+
+/* Navegação e apresentação do escritório */
+.nav-content { position: relative; }
+.nav-content summary {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--gold);
+  font-size: .75rem;
+  font-weight: 600;
+  list-style: none;
+}
+.nav-content summary::-webkit-details-marker { display: none; }
+.nav-content summary::after { content: "⌄"; }
+.nav-content[open] summary::after { content: "⌃"; }
+.nav-content summary:focus-visible { outline: 3px solid #ffe2a8; outline-offset: 3px; }
+.nav-content-links {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 210px;
+  padding: .5rem;
+  list-style: none;
+  background: #321c2b;
+  border: 1px solid #d9af7488;
+  border-radius: 8px;
+  box-shadow: 0 12px 24px #160b1466;
+  z-index: 20;
+}
+nav .nav-content-links a { display: flex; padding: .5rem .75rem; }
+nav .nav-content-links a:hover { background: #63304a; border-radius: 5px; }
+nav .nav-links .client-access {
+  border: 1px solid #e8c787;
+  border-radius: 6px;
+  padding-inline: .8rem;
+  color: #ffe0a8;
+  white-space: nowrap;
+}
+nav .nav-links .client-access:hover { background: #63304a; }
+.profile-link { color: #efcc8d; text-underline-offset: .3em; }
+#publicacoes .publication-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 700 / 394;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 1.2rem;
+}
+@media(max-width:1050px) {
+  .nav-content-links { position: static; min-width: 0; box-shadow: none; margin-top: .3rem; }
+  .nav-content summary { padding-inline: .65rem; font-size: .8rem; }
+  .nav-content-item { min-width: 0; }
+}
 </style>
 </head>
 <body>
@@ -243,16 +299,21 @@ a:focus-visible,button:focus-visible,#areas summary:focus-visible{outline:3px so
     <button class="menu-toggle" type="button" hidden aria-expanded="false" aria-controls="menu-principal">Menu ☰</button>
   <ul id="menu-principal" class="nav-links">
     <li><a href="#home">Início</a></li>
-    <li><a href="#sobre">Sobre</a></li>
-    <li><a href="#curriculo">Currículo</a></li>
+    <li><a href="#sobre">O escritório</a></li>
     <li><a href="#areas">Áreas</a></li>
     <li><a href="/calculos-juridicos/">Cálculos Trabalhistas</a></li>
     <li><a href="/portal-juridico/">Portal jurídico</a></li>
-    <li><a href="/publicacoes/">Publicações</a></li>
-    <li><a href="/analises/">Análises</a></li>
+    <li class="nav-content-item">
+      <details class="nav-content">
+        <summary>Conteúdos</summary>
+        <ul class="nav-content-links">
+          <li><a href="/publicacoes/">Publicações</a></li>
+          <li><a href="/analises/">Análises jurídicas</a></li>
+        </ul>
+      </details>
+    </li>
     <li><a href="#contato">Contato</a></li>
-    <li><a href="/acesso/" style="color:#ffe0a8;font-weight:600">Acesso</a></li>
-    
+    <li><a class="client-access" href="/acesso/">Área do cliente</a></li>
   </ul>
 
   <div class="nav-socials">
@@ -363,16 +424,17 @@ a:focus-visible,button:focus-visible,#areas summary:focus-visible{outline:3px so
     </div>
 
     <div class="sobre-text">
-      <div class="section-label">Sobre Nós</div>
-      <h2 class="section-title">Uma advocacia <em>personalizada</em> e comprometida</h2>
+      <div class="section-label">O escritório</div>
+      <h2 class="section-title">Sabrina Mendes<br><em>Advogada e engenheira de computação</em></h2>
       <div class="divider"></div>
 
-      <p>O escritório Schmidt Mendes Advocacia nasceu da convicção de que cada cliente merece atenção individualizada, estratégia precisa e comprometimento irrestrito com seus interesses.</p>
+      <p>À frente da Schmidt Mendes Advocacia, Sabrina Mendes reúne formação em Direito e Engenharia de Computação. Essa combinação orienta uma análise atenta tanto aos fundamentos jurídicos quanto aos dados e documentos de cada caso.</p>
 
-      <p>Acreditamos que o bom direito vai além da técnica — exige empatia, escuta ativa e a capacidade de transformar complexidade jurídica em soluções claras e eficazes para quem nos confia seus casos.</p>
+      <p>Na análise de documentos e provas digitais, o olhar técnico ajuda a formular perguntas sobre a origem da informação, sua integridade e os limites do que ela permite concluir. Esses pontos são examinados em conjunto com o contexto do processo.</p>
 
-      <p>Atuamos com seriedade, ética e proximidade, construindo relações de longo prazo baseadas em confiança e responsabilidade profissional.</p>
+      <p>Especialista em cálculos trabalhistas, Sabrina trabalha com a apuração e a revisão de valores, considerando as bases de cálculo, os períodos e os critérios aplicáveis. O escritório atende pessoas, famílias, empresas e outros profissionais da advocacia em todo o Brasil.</p>
 
+      <p><a class="profile-link" href="#curriculo">Conheça a formação e as qualificações de Sabrina Mendes</a></p>
       <div class="sobre-name">Dra. Sabrina Mendes</div>
       <div class="sobre-role">Advogada Titular &nbsp;|&nbsp; Schmidt Mendes Advocacia</div>
 
@@ -433,7 +495,7 @@ a:focus-visible,button:focus-visible,#areas summary:focus-visible{outline:3px so
   </div>
 </section>
 
-<section id="publicacoes" style="padding:5rem 6vw;background:#151515"><div class="section-label">Conteúdo jurídico</div><h2 class="section-title">Publicações e <em>artigos</em></h2><p style="margin:1rem 0 2rem;line-height:1.7">Conheça nossas séries Direito na Cultura Pop e Direito em Modo Gamer, além de conteúdos informativos sobre o Direito brasileiro.</p><div class="areas-grid"><article class="area-card"><div class="section-label">Direito em Modo Gamer</div><h3 class="area-name">The Sims e o Direito Imobiliário</h3><p class="area-desc">Registro de imóveis, construções, locação e conflitos de vizinhança sob a perspectiva do jogo The Sims.</p><a href="/publicacoes/the-sims-direito-imobiliario/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler publicação</a></article><article class="area-card"><div class="section-label">Direito na Cultura Pop</div><h3 class="area-name">Direito fora dos contos de fadas: parte 2</h3><p class="area-desc">Frozen, Mulan, Aladdin, Branca de Neve, Enrolados e Procurando Nemo sob a perspectiva jurídica.</p><a href="/publicacoes/direito-contos-de-fadas-2/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler publicação</a></article><article class="area-card"><div class="section-label">Direito à Saúde</div><h3 class="area-name">Uma Prova de Amor: autonomia e dignidade na saúde</h3><p class="area-desc">Uma reflexão sobre consentimento, direitos da criança e do adolescente e decisões sobre tratamentos médicos.</p><a href="/publicacoes/uma-prova-de-amor-direito-saude/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler publicação</a></article></div><p style="margin-top:2rem"><a href="/publicacoes/" style="color:#d4b572;border-bottom:1px solid #d4b572;padding-bottom:.3rem">Ver todas as publicações</a></p></section>
+<section id="publicacoes" style="padding:5rem 6vw;background:#151515"><div class="section-label">Conteúdo jurídico</div><h2 class="section-title">Publicações e <em>artigos</em></h2><p style="margin:1rem 0 2rem;line-height:1.7">Conheça nossas séries Direito na Cultura Pop e Direito em Modo Gamer, além de conteúdos informativos sobre o Direito brasileiro.</p><div class="areas-grid"><article class="area-card"><img class="publication-cover" src="/publicacoes/visual/imobiliario.svg" alt="" width="700" height="394" loading="lazy" decoding="async"><div class="section-label">Direito em Modo Gamer</div><h3 class="area-name">The Sims e o Direito Imobiliário</h3><p class="area-desc">Registro de imóveis, construções, locação e conflitos de vizinhança sob a perspectiva do jogo The Sims.</p><a href="/publicacoes/the-sims-direito-imobiliario/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler publicação</a></article><article class="area-card"><img class="publication-cover" src="/publicacoes/visual/fantasia.svg" alt="" width="700" height="394" loading="lazy" decoding="async"><div class="section-label">Direito na Cultura Pop</div><h3 class="area-name">Direito fora dos contos de fadas: parte 2</h3><p class="area-desc">Frozen, Mulan, Aladdin, Branca de Neve, Enrolados e Procurando Nemo sob a perspectiva jurídica.</p><a href="/publicacoes/direito-contos-de-fadas-2/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler publicação</a></article><article class="area-card"><img class="publication-cover" src="/publicacoes/visual/saude.svg" alt="" width="700" height="394" loading="lazy" decoding="async"><div class="section-label">Direito à Saúde</div><h3 class="area-name">Uma Prova de Amor: autonomia e dignidade na saúde</h3><p class="area-desc">Uma reflexão sobre consentimento, direitos da criança e do adolescente e decisões sobre tratamentos médicos.</p><a href="/publicacoes/uma-prova-de-amor-direito-saude/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler publicação</a></article></div><p style="margin-top:2rem"><a href="/publicacoes/" style="color:#d4b572;border-bottom:1px solid #d4b572;padding-bottom:.3rem">Ver todas as publicações</a></p></section>
 <section id="analises" style="padding:5rem 6vw;background:#101010;border-top:1px solid rgba(184,151,74,.25)"><div class="section-label">Editorial jurídico</div><h2 class="section-title">Análises e <em>atualidades jurídicas</em></h2><p style="margin:1rem 0 2rem;line-height:1.7">Alterações normativas, decisões judiciais e artigos técnicos, com fontes oficiais e análise de suas consequências práticas.</p><div class="areas-grid"><article class="area-card"><div class="section-label">Processo Civil e tecnologia</div><h3 class="area-name">Assinatura pelo GOV.BR no PJe: o alcance da Resolução CNJ nº 703/2026</h3><p class="area-desc">O CNJ passou a admitir assinaturas eletrônicas avançadas em procurações e documentos processuais destinados ao PJe. Entenda os limites da medida e os cuidados com a validação.</p><a href="/analises/assinatura-gov-br-pje-resolucao-703-2026/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler análise</a></article><article class="area-card"><div class="section-label">Direito das Sucessões</div><h3 class="area-name">Inventário extrajudicial e ITCMD: o que muda com a Resolução CNJ nº 695/2026</h3><p class="area-desc">A alteração da Resolução nº 35/2007 desvincula a escritura de inventário e partilha do pagamento antecipado do ITCMD, sem eliminar a obrigação tributária.</p><a href="/analises/inventario-extrajudicial-itcmd-resolucao-695-2026/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler análise</a></article></div><p style="margin-top:2rem"><a href="/analises/" style="color:#d4b572;border-bottom:1px solid #d4b572;padding-bottom:.3rem">Ver todas as análises jurídicas</a></p></section>
 <section id="contato">
   <div class="contato-wrap">
@@ -581,9 +643,21 @@ function setMenu(open) {
 }
 menuButton.addEventListener('click', () => setMenu(!navigation.classList.contains('menu-open')));
 navigation.addEventListener('click', event => {
-  if (event.target.closest('a')) setMenu(false);
+  if (event.target.closest('a')) {
+    setMenu(false);
+    navigation.querySelectorAll('details[open]').forEach(detail => { detail.open = false; });
+  }
+});
+document.addEventListener('click', event => {
+  const contentMenu = navigation.querySelector('.nav-content');
+  if (contentMenu && !contentMenu.contains(event.target)) contentMenu.open = false;
 });
 document.addEventListener('keydown', event => {
+  const contentMenu = navigation.querySelector('.nav-content');
+  if (event.key === 'Escape' && contentMenu?.open) {
+    contentMenu.open = false;
+    contentMenu.querySelector('summary').focus();
+  }
   if (event.key === 'Escape' && navigation.classList.contains('menu-open')) {
     setMenu(false);
     menuButton.focus();
