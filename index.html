@@ -16,6 +16,23 @@
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5P876WQZ"></script>
 <!-- End Google Tag Manager -->
 
+<!-- Google Ads: acesso a #contato (não confirma envio de cotação). -->
+<script>
+(function () {
+  var contactConversionSent = false;
+  function trackContactAccess() {
+    if (contactConversionSent || window.location.hash !== '#contato') return;
+    contactConversionSent = true;
+    gtag('event', 'conversion', {
+      'send_to': 'AW-18614383986/K8PSCP-82cgdEPLqg6xF'
+    });
+  }
+  window.addEventListener('hashchange', trackContactAccess);
+  trackContactAccess();
+})();
+</script>
+
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Schmidt Mendes Advocacia | Atendimento jurídico em todo o Brasil</title>
