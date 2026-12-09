@@ -288,7 +288,7 @@ nav .nav-links .client-access:hover { background: #63304a; }
 }
 </style>
 <style>
-/* Menu compacto: 9 links, sem linha sobrando. */
+/* Distribuição dos links do menu principal */
 nav[aria-label="Menu principal"] {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -304,7 +304,7 @@ nav .nav-links {
   grid-column: 1 / -1;
   grid-row: 2;
   display: grid !important;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-columns: repeat(11, minmax(0, 1fr));
   align-items: start;
   gap: .15rem;
   width: 100%;
@@ -341,7 +341,7 @@ nav .nav-content summary::after { flex: 0 0 auto; }
 nav .nav-content-links { position: absolute; min-width: 210px; margin-top: .3rem; }
 section[id] { scroll-margin-top: 105px; }
 /* Telas largas: marca, links e redes sociais em uma única faixa. */
-@media(min-width:1360px) {
+@media(min-width:1560px) {
   nav[aria-label="Menu principal"] { grid-template-columns: auto minmax(0, 1fr) auto; gap: .65rem; padding-block: .35rem; }
   nav .nav-logo { grid-column: 1; grid-row: 1; }
   nav .nav-socials { grid-column: 3; grid-row: 1; }
@@ -370,6 +370,54 @@ section[id] { scroll-margin-top: 105px; }
   nav .nav-logo { gap: .35rem; font-size: .8rem; letter-spacing: .02em; }
   nav .nav-logo-img { width: 32px; height: 32px; }
   nav.interactive .menu-toggle { padding-inline: .5rem; }
+}
+</style>
+<style id="acabamento-inicial">
+#home {
+  min-height: clamp(440px, 64vh, 650px);
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(3rem, 6vw, 6rem);
+  background: radial-gradient(ellipse at 78% 42%, #86415855, transparent 49%),
+    linear-gradient(120deg, #26131e, #4a2036 65%, #2d1724);
+}
+#home .home-seal { width: min(100%, 21rem); }
+#home h1 { font-size: clamp(3.6rem, 7.5vw, 7rem); }
+#calculos .calculos-feature { border-radius: 12px; }
+#calculos .calculos-copy { padding: clamp(1.5rem, 4.5vw, 3.75rem); }
+#publicacoes .areas-grid, #analises .areas-grid { gap: clamp(.85rem, 2vw, 1.5rem); }
+#publicacoes article.area-card, #analises article.area-card {
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background: linear-gradient(145deg, #4c2b40, #342031);
+}
+#publicacoes .publication-cover, #analises .publication-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1.2rem;
+}
+#publicacoes article .area-name, #analises article .area-name {
+  margin-block: .55rem .7rem;
+  text-wrap: balance;
+}
+#publicacoes article .area-desc, #analises article .area-desc { max-width: 58ch; }
+#publicacoes article a, #analises article a {
+  display: inline-flex !important;
+  min-height: 44px;
+  align-items: center;
+  gap: .45rem;
+  padding-inline: .75rem;
+  border: 1px solid #efcc8d55;
+  border-radius: 6px;
+}
+#publicacoes article a:hover, #analises article a:hover { background: #efcc8d12; border-color: #efcc8d; }
+@media (max-width: 650px) {
+  #home { min-height: auto; padding-block: 3.25rem; }
+  #home h1 { font-size: clamp(3.35rem, 15vw, 5.5rem); }
+  #home .home-seal { width: min(36vw, 8rem); }
 }
 </style>
 </head>
@@ -583,7 +631,7 @@ section[id] { scroll-margin-top: 105px; }
 </section>
 
 <section id="publicacoes" style="padding:5rem 6vw;background:#151515"><div class="section-label">Conteúdo jurídico</div><h2 class="section-title">Publicações e <em>artigos</em></h2><p style="margin:1rem 0 2rem;line-height:1.7">Conheça nossas séries Direito na Cultura Pop e Direito em Modo Gamer, além de conteúdos informativos sobre o Direito brasileiro.</p><div class="areas-grid"><article class="area-card"><img class="publication-cover" src="/publicacoes/visual/imobiliario.svg" alt="" width="700" height="394" loading="lazy" decoding="async"><div class="section-label">Direito em Modo Gamer</div><h3 class="area-name">The Sims e o Direito Imobiliário</h3><p class="area-desc">Registro de imóveis, construções, locação e conflitos de vizinhança sob a perspectiva do jogo The Sims.</p><a href="/publicacoes/the-sims-direito-imobiliario/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler publicação</a></article><article class="area-card"><img class="publication-cover" src="/publicacoes/visual/fantasia.svg" alt="" width="700" height="394" loading="lazy" decoding="async"><div class="section-label">Direito na Cultura Pop</div><h3 class="area-name">Direito fora dos contos de fadas: parte 2</h3><p class="area-desc">Frozen, Mulan, Aladdin, Branca de Neve, Enrolados e Procurando Nemo sob a perspectiva jurídica.</p><a href="/publicacoes/direito-contos-de-fadas-2/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler publicação</a></article><article class="area-card"><img class="publication-cover" src="/publicacoes/visual/saude.svg" alt="" width="700" height="394" loading="lazy" decoding="async"><div class="section-label">Direito à Saúde</div><h3 class="area-name">Uma Prova de Amor: autonomia e dignidade na saúde</h3><p class="area-desc">Uma reflexão sobre consentimento, direitos da criança e do adolescente e decisões sobre tratamentos médicos.</p><a href="/publicacoes/uma-prova-de-amor-direito-saude/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler publicação</a></article></div><p style="margin-top:2rem"><a href="/publicacoes/" style="color:#d4b572;border-bottom:1px solid #d4b572;padding-bottom:.3rem">Ver todas as publicações</a></p></section>
-<section id="analises" style="padding:5rem 6vw;background:#101010;border-top:1px solid rgba(184,151,74,.25)"><div class="section-label">Editorial jurídico</div><h2 class="section-title">Análises e <em>atualidades jurídicas</em></h2><p style="margin:1rem 0 2rem;line-height:1.7">Alterações normativas, decisões judiciais e artigos técnicos, com fontes oficiais e análise de suas consequências práticas.</p><div class="areas-grid"><article class="area-card"><img class="publication-cover" src="/assets/fgts-rescisao-indireta-capa.png" alt="FGTS não depositado: entenda a rescisão indireta. Carteira de trabalho, moedas e extrato de depósitos." width="1672" height="941" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:8px;margin-bottom:1.2rem"><div class="section-label">Direito do Trabalho · 08/12/2026</div><h3 class="area-name">A empresa não deposita o FGTS: posso pedir rescisão indireta?</h3><p class="area-desc">Entenda o Tema 70 do TST, a importância do extrato do FGTS e os cuidados antes de encerrar o contrato de trabalho.</p><a href="/analises/fgts-nao-depositado-rescisao-indireta/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler análise</a></article><article class="area-card"><div class="section-label">Direito das Sucessões</div><h3 class="area-name">Inventário extrajudicial e ITCMD: o que muda com a Resolução CNJ nº 695/2026</h3><p class="area-desc">A alteração da Resolução nº 35/2007 desvincula a escritura de inventário e partilha do pagamento antecipado do ITCMD, sem eliminar a obrigação tributária.</p><a href="/analises/inventario-extrajudicial-itcmd-resolucao-695-2026/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler análise</a></article></div><p style="margin-top:2rem"><a href="/analises/" style="color:#d4b572;border-bottom:1px solid #d4b572;padding-bottom:.3rem">Ver todas as análises jurídicas</a></p></section>
+<section id="analises" style="padding:5rem 6vw;background:#101010;border-top:1px solid rgba(184,151,74,.25)"><div class="section-label">Editorial jurídico</div><h2 class="section-title">Análises e <em>atualidades jurídicas</em></h2><p style="margin:1rem 0 2rem;line-height:1.7">Alterações normativas, decisões judiciais e artigos técnicos, com fontes oficiais e análise de suas consequências práticas.</p><div class="areas-grid"><article class="area-card"><img class="publication-cover" src="/assets/fgts-rescisao-indireta-capa.png" alt="FGTS não depositado: entenda a rescisão indireta. Carteira de trabalho, moedas e extrato de depósitos." width="1672" height="941" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:8px;margin-bottom:1.2rem"><div class="section-label">Direito do Trabalho · 08/12/2026</div><h3 class="area-name">A empresa não deposita o FGTS: posso pedir rescisão indireta?</h3><p class="area-desc">Entenda o Tema 70 do TST, a importância do extrato do FGTS e os cuidados antes de encerrar o contrato de trabalho.</p><a href="/analises/fgts-nao-depositado-rescisao-indireta/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler análise</a></article><article class="area-card"><img class="publication-cover" src="/publicacoes/visual/sucessoes.svg" alt="" width="700" height="394" loading="lazy" decoding="async"><div class="section-label">Direito das Sucessões</div><h3 class="area-name">Inventário extrajudicial e ITCMD: o que muda com a Resolução CNJ nº 695/2026</h3><p class="area-desc">A alteração da Resolução nº 35/2007 desvincula a escritura de inventário e partilha do pagamento antecipado do ITCMD, sem eliminar a obrigação tributária.</p><a href="/analises/inventario-extrajudicial-itcmd-resolucao-695-2026/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler análise</a></article></div><p style="margin-top:2rem"><a href="/analises/" style="color:#d4b572;border-bottom:1px solid #d4b572;padding-bottom:.3rem">Ver todas as análises jurídicas</a></p></section>
 <section id="contato">
   <div class="contato-wrap">
     <div class="reveal">
