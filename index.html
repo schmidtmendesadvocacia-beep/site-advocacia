@@ -482,6 +482,38 @@ section[id] { scroll-margin-top: 105px; }
 }
 </style>
 
+<style id="home-visual-details">
+/* Hierarquia visual da abertura e dos cartões de leitura. */
+.home-copy { min-width: 0; }
+.home-intro { max-width: 34ch; }
+.home-credentials span {
+  padding: .3rem .65rem;
+  border: 1px solid #efcc8d38;
+  border-radius: 4px;
+}
+:is(#publicacoes, #analises) > p:first-of-type { max-width: 65ch; }
+:is(#publicacoes, #analises) article.area-card {
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border-radius: 14px;
+}
+:is(#publicacoes, #analises) article .section-label { margin-bottom: .65rem; }
+:is(#publicacoes, #analises) article .section-label::after { display: none; }
+:is(#publicacoes, #analises) article.area-card a {
+  padding: .55rem .75rem;
+  border: 1px solid #efcc8d55;
+  border-radius: 5px;
+  text-decoration: none;
+}
+:is(#publicacoes, #analises) article.area-card a:hover {
+  background: #ffe1a9;
+  color: #2c1725 !important;
+}
+@media (max-width: 650px) {
+  #home .home-kicker { text-align: start; }
+  #home .home-credentials { margin-top: 1.15rem; }
+  :is(#publicacoes, #analises) article .area-name { font-size: 1.55rem; }
+}
+</style>
 </head>
 <body>
 
