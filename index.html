@@ -514,6 +514,36 @@ section[id] { scroll-margin-top: 105px; }
   :is(#publicacoes, #analises) article .area-name { font-size: 1.55rem; }
 }
 </style>
+<style id="home-shortcuts-style">
+.home-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: .8rem max(6vw, calc((100% - 1200px) / 2));
+  gap: .65rem;
+  background: #24131f;
+  border-bottom: 1px solid #efcc8d38;
+}
+.home-shortcuts a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  min-height: 48px;
+  padding: .65rem .85rem;
+  border: 1px solid #efcc8d38;
+  border-radius: .5rem;
+  background: #352032;
+  color: #fff5ed;
+  font-size: .85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.home-shortcuts a:hover, .home-shortcuts a:focus-visible { background: #523047; }
+.home-shortcuts span { color: #efcc8d; }
+@media (max-width: 650px) {
+  .home-shortcuts { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
 </head>
 <body>
 
@@ -576,6 +606,11 @@ section[id] { scroll-margin-top: 105px; }
   </div>
   <div class="home-seal" aria-hidden="true"><img src="assets/Gemini_Generated_Image_hbgyanhbgyanhbgy-removebg-preview.png" alt=""></div>
 </section>
+<div class="home-shortcuts" role="group" aria-label="Acessos rápidos">
+  <a href="/calculos-juridicos/">Cálculos trabalhistas <span aria-hidden="true">↗</span></a>
+  <a href="/calculadora-de-prazos/">Calculadora de prazos <span aria-hidden="true">↗</span></a>
+  <a href="/acesso/">Área do cliente <span aria-hidden="true">↗</span></a>
+</div>
 <section id="calculos" aria-labelledby="calculos-titulo">
   <div class="calculos-feature">
     <div class="calculos-copy">
