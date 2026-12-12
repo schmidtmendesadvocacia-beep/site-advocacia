@@ -321,7 +321,7 @@ nav .nav-links {
   grid-column: 1 / -1;
   grid-row: 2;
   display: grid !important;
-  grid-template-columns: repeat(11, minmax(0, 1fr));
+  grid-template-columns: repeat(9, minmax(0, 1fr));
   align-items: start;
   gap: .15rem;
   width: 100%;
@@ -544,15 +544,49 @@ section[id] { scroll-margin-top: 105px; }
   .home-shortcuts { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
+<style id="home-editorial-finish">
+/* Acabamento da página inicial */
+#home {
+  background: radial-gradient(ellipse at 78% 45%, #79425b80, transparent 48%),
+    linear-gradient(115deg, #25131f, #482539 66%, #301827);
+}
+#home .home-seal { justify-self: center; }
+#home .home-actions a { min-height: 48px; }
+.home-shortcuts a { background: #301c2c; }
+#curriculo .curriculo-text { padding: clamp(1rem,3vw,2rem); border: 1px solid #e9c88e38; border-radius: 12px; background: #2c1828; }
+#curriculo .curriculo-photo .sobre-placeholder { aspect-ratio: 4 / 5; }
+#curriculo .curriculo-photo .sobre-photo { object-position: center 28%; }
+#curriculo .qual-title { margin-top: 1.6rem; }
+:is(#publicacoes,#analises) .home-editorial-meta { color: #f2d39d; font-size: .72rem; line-height: 1.5; }
+#publicacoes .publication-cover.is-social { object-fit: contain; background: #25131f; }
+:is(#publicacoes,#analises) .editorial-more { margin-top: 2rem; }
+:is(#publicacoes,#analises) .editorial-more a { color: #f2d39d; text-underline-offset: .24em; }
+@media (max-width:1050px) {
+  nav.interactive:not(.menu-open) .nav-links { display:none !important; }
+  nav .nav-links { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  nav .nav-content-item { grid-column: 1 / -1; }
+  nav .nav-content-links { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap: .25rem; }
+}
+@media (max-width:900px) {
+  #curriculo .curriculo-photo { width: min(100%, 230px); }
+}
+@media (max-width:650px) {
+  #home { padding-inline: 7vw; }
+  #home .home-seal { right: 9%; bottom: 1.5rem; }
+  .home-shortcuts { gap: .45rem; }
+  .home-shortcuts a { min-height: 44px; }
+  #curriculo .curriculo-text { padding: 1rem; }
+}
+</style>
 </head>
 <body>
 
 <a class="skip-link" href="#principal">Pular para o conteúdo</a>
 <nav aria-label="Menu principal">
-  <div class="nav-logo">
+  <a class="nav-logo" href="#home" style="text-decoration:none">
     <img class="nav-logo-img" src="assets/Gemini_Generated_Image_hbgyanhbgyanhbgy-removebg-preview.png" alt="Logo Schmidt Mendes">
     <span>Schmidt Mendes</span>
-  </div>
+  </a>
     <button class="menu-toggle" type="button" hidden aria-expanded="false" aria-controls="menu-principal">Menu ☰</button>
   <ul id="menu-principal" class="nav-links">
     <li><a href="#home">Início</a></li>
@@ -759,8 +793,45 @@ section[id] { scroll-margin-top: 105px; }
   </div>
 </section>
 
-<section id="publicacoes" style="padding:5rem 6vw;background:#151515"><div class="section-label">Conteúdo jurídico</div><h2 class="section-title">Publicações e <em>artigos</em></h2><p style="margin:1rem 0 2rem;line-height:1.7">Conheça nossas séries Direito na Cultura Pop e Direito em Modo Gamer, além de conteúdos informativos sobre o Direito brasileiro.</p><div class="areas-grid"><article class="area-card"><img class="publication-cover" src="/publicacoes/visual/imobiliario.svg" alt="" width="700" height="394" loading="lazy" decoding="async"><div class="section-label">Direito em Modo Gamer</div><h3 class="area-name">The Sims e o Direito Imobiliário</h3><p class="area-desc">Registro de imóveis, construções, locação e conflitos de vizinhança sob a perspectiva do jogo The Sims.</p><a href="/publicacoes/the-sims-direito-imobiliario/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler publicação</a></article><article class="area-card"><img class="publication-cover" src="/publicacoes/visual/fantasia.svg" alt="" width="700" height="394" loading="lazy" decoding="async"><div class="section-label">Direito na Cultura Pop</div><h3 class="area-name">Direito fora dos contos de fadas: parte 2</h3><p class="area-desc">Frozen, Mulan, Aladdin, Branca de Neve, Enrolados e Procurando Nemo sob a perspectiva jurídica.</p><a href="/publicacoes/direito-contos-de-fadas-2/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler publicação</a></article><article class="area-card"><img class="publication-cover" src="/publicacoes/visual/saude.svg" alt="" width="700" height="394" loading="lazy" decoding="async"><div class="section-label">Direito à Saúde</div><h3 class="area-name">Uma Prova de Amor: autonomia e dignidade na saúde</h3><p class="area-desc">Uma reflexão sobre consentimento, direitos da criança e do adolescente e decisões sobre tratamentos médicos.</p><a href="/publicacoes/uma-prova-de-amor-direito-saude/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler publicação</a></article></div><p style="margin-top:2rem"><a href="/publicacoes/" style="color:#d4b572;border-bottom:1px solid #d4b572;padding-bottom:.3rem">Ver todas as publicações</a></p></section>
-<section id="analises" style="padding:5rem 6vw;background:#101010;border-top:1px solid rgba(184,151,74,.25)"><div class="section-label">Editorial jurídico</div><h2 class="section-title">Análises e <em>atualidades jurídicas</em></h2><p style="margin:1rem 0 2rem;line-height:1.7">Alterações normativas, decisões judiciais e artigos técnicos, com fontes oficiais e análise de suas consequências práticas.</p><div class="areas-grid"><article class="area-card"><img class="publication-cover" src="/assets/fgts-rescisao-indireta-capa.png" alt="FGTS não depositado: entenda a rescisão indireta. Carteira de trabalho, moedas e extrato de depósitos." width="1672" height="941" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:8px;margin-bottom:1.2rem"><div class="section-label">Direito do Trabalho · 08/12/2026</div><h3 class="area-name">A empresa não deposita o FGTS: posso pedir rescisão indireta?</h3><p class="area-desc">Entenda o Tema 70 do TST, a importância do extrato do FGTS e os cuidados antes de encerrar o contrato de trabalho.</p><a href="/analises/fgts-nao-depositado-rescisao-indireta/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler análise</a></article><article class="area-card"><img class="publication-cover" src="/publicacoes/visual/sucessoes.svg" alt="" width="700" height="394" loading="lazy" decoding="async"><div class="section-label">Direito das Sucessões</div><h3 class="area-name">Inventário extrajudicial e ITCMD: o que muda com a Resolução CNJ nº 695/2026</h3><p class="area-desc">A alteração da Resolução nº 35/2007 desvincula a escritura de inventário e partilha do pagamento antecipado do ITCMD, sem eliminar a obrigação tributária.</p><a href="/analises/inventario-extrajudicial-itcmd-resolucao-695-2026/" style="color:#d4b572;display:inline-block;margin-top:1rem">Ler análise</a></article></div><p style="margin-top:2rem"><a href="/analises/" style="color:#d4b572;border-bottom:1px solid #d4b572;padding-bottom:.3rem">Ver todas as análises jurídicas</a></p></section>
+<section id="publicacoes" style="padding:5rem 6vw;background:#151515"><div class="section-label">Conteúdo jurídico</div><h2 class="section-title">Publicações e <em>artigos</em></h2><p style="margin:1rem 0 2rem;line-height:1.7">Conheça nossas séries Direito na Cultura Pop e Direito em Modo Gamer, além de conteúdos informativos sobre o Direito brasileiro.</p><div class="areas-grid">
+<article class="area-card">
+  <img class="publication-cover is-social" src="/assets/instagram/18226972264346170.jpg" alt="Capa: Os direitos humanos também estão no trabalho." width="1254" height="1254" loading="lazy" decoding="async">
+  <div class="home-editorial-meta">Direito do Trabalho · <time datetime="2026-12-10">10/12/2026 · Carrossel</time></div>
+  <h3 class="area-name">Os direitos humanos também estão no trabalho</h3>
+  <p class="area-desc">Dignidade, inclusão e combate à discriminação nas relações de trabalho.</p>
+  <a href="/publicacoes/direitos-humanos-no-trabalho/" aria-label="Ler Os direitos humanos também estão no trabalho">Ler publicação</a>
+</article>
+<article class="area-card">
+  <img class="publication-cover is-social" src="/assets/instagram/18020013570003795.jpg" alt="Capa: Shrek e a invasão do pântano." width="640" height="1136" loading="lazy" decoding="async">
+  <div class="home-editorial-meta">Direito na Cultura Pop · <time datetime="2026-12-09">09/12/2026 · Reel</time></div>
+  <h3 class="area-name">Shrek e a invasão do pântano</h3>
+  <p class="area-desc">Posse, propriedade e os limites do poder público no universo de Shrek.</p>
+  <a href="/publicacoes/shrek-invasao-do-pantano/" aria-label="Ler Shrek e a invasão do pântano">Ler publicação</a>
+</article>
+<article class="area-card">
+  <img class="publication-cover is-social" src="/assets/instagram/18203051248390364.jpg" alt="Capa: Super Mario sob a perspectiva do Direito Penal." width="1122" height="1402" loading="lazy" decoding="async">
+  <div class="home-editorial-meta">Direito em Modo Gamer · <time datetime="2026-12-08">08/12/2026 · Carrossel</time></div>
+  <h3 class="area-name">Super Mario sob a perspectiva do Direito Penal</h3>
+  <p class="area-desc">Situações fictícias do universo de Mario em mais um episódio de Direito em Modo Gamer.</p>
+  <a href="/publicacoes/super-mario-direito-penal/" aria-label="Ler Super Mario sob a perspectiva do Direito Penal">Ler publicação</a>
+</article>
+</div><p class="editorial-more"><a href="/publicacoes/">Ver todas as publicações</a></p></section>
+<section id="analises" style="padding:5rem 6vw;background:#101010;border-top:1px solid rgba(184,151,74,.25)"><div class="section-label">Editorial jurídico</div><h2 class="section-title">Análises e <em>atualidades jurídicas</em></h2><p style="margin:1rem 0 2rem;line-height:1.7">Alterações normativas, decisões judiciais e artigos técnicos, com fontes oficiais e análise de suas consequências práticas.</p><div class="areas-grid">
+<article class="area-card">
+  <img class="publication-cover" src="/publicacoes/visual/consumidor.svg" alt="" width="700" height="394" loading="lazy" decoding="async">
+  <div class="home-editorial-meta">Jurisprudência · Direito do Consumidor · <time datetime="2026-12-12">12/12/2026</time></div>
+  <h3 class="area-name">Publicidade de alimentos para crianças: quando a propaganda é abusiva?</h3>
+  <p class="area-desc">STJ mantém multa do Procon por campanha de alimentos que explorava a vulnerabilidade infantil. Entenda os limites da decisão.</p>
+  <a href="/analises/publicidade-infantil-alimentos-stj/" aria-label="Ler Publicidade de alimentos para crianças: quando a propaganda é abusiva?">Ler análise</a>
+</article>
+<article class="area-card">
+  <img class="publication-cover" src="/publicacoes/visual/tecnologia.svg" alt="Computador com documento digital e marca de verificação." width="700" height="394" loading="lazy">
+  <div class="home-editorial-meta">Análise jurídica · Direito e tecnologia · <time datetime="2026-12-11">11/12/2026</time></div>
+  <h3 class="area-name">Acessibilidade digital: o que a Lei Brasileira de Inclusão exige dos sites</h3>
+  <p class="area-desc">O alcance do art. 63 da Lei Brasileira de Inclusão e os cuidados para avaliar barreiras de acesso em páginas e serviços digitais.</p>
+  <a href="/analises/acessibilidade-digital-sites-lei-brasileira-inclusao/" aria-label="Ler Acessibilidade digital: o que a Lei Brasileira de Inclusão exige dos sites">Ler análise</a>
+</article>
+</div><p class="editorial-more"><a href="/analises/">Ver todas as análises jurídicas</a></p></section>
 <section id="contato">
   <div class="contato-wrap">
     <div class="reveal">
