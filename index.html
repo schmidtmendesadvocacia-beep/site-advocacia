@@ -612,6 +612,36 @@ nav .nav-links > li > details.nav-content > summary:focus-visible {
   outline-offset: 3px;
 }
 </style>
+<style id="home-editorial-layout">
+#publicacoes, #analises, #blog-destaques {
+  padding-inline: max(6vw, calc((100% - 1200px) / 2)) !important;
+}
+#blog-destaques {
+  padding-block: clamp(3rem, 6vw, 5rem);
+  background: radial-gradient(ellipse at 10% 0%, #513047, transparent 65%), #271724;
+  border-block: 1px solid #e9c88e38;
+}
+.blog-intro { max-width: 58ch; margin: 1rem 0 1.75rem; color: #f0dce4; }
+.blog-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.blog-preview {
+  padding: clamp(1.1rem, 3vw, 2rem);
+  border: 1px solid #e9c88e44;
+  border-radius: 12px;
+  background: #382335;
+}
+.blog-preview h3 { margin: 0 0 .65rem; font: 600 clamp(1.45rem, 2.6vw, 2rem)/1.17 "Cormorant Garamond", Georgia, serif; }
+.blog-preview h3 a { color: #fff3e8; text-decoration-color: #e9c88e7a; text-underline-offset: .16em; }
+.blog-preview p { margin: 0; color: #f0dce4; line-height: 1.65; }
+.blog-more { margin-top: 1.5rem; }
+.blog-more a { color: #f2d39d; text-underline-offset: .24em; }
+@media (max-width: 650px) {
+  .blog-preview-grid { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
 </head>
 <body>
 
@@ -866,6 +896,21 @@ nav .nav-links > li > details.nav-content > summary:focus-visible {
   <a href="/analises/acessibilidade-digital-sites-lei-brasileira-inclusao/" aria-label="Ler Acessibilidade digital: o que a Lei Brasileira de Inclusão exige dos sites">Ler análise</a>
 </article>
 </div><p class="editorial-more"><a href="/analises/">Ver todas as análises jurídicas</a></p></section>
+<section id="blog-destaques" aria-labelledby="blog-destaques-titulo">
+  <h2 class="section-title" id="blog-destaques-titulo">Blog de <em>Sabrina Mendes</em></h2>
+  <p class="blog-intro">Artigos de opinião sobre Direito, tecnologia e Engenharia de Computação.</p>
+  <div class="blog-preview-grid">
+    <article class="blog-preview">
+      <h3><a href="/blog/publicidade-infantil-e-design-digital/">Quando a publicidade infantil deixa de informar e passa a manipular</a></h3>
+      <p>Uma reflexão sobre a vulnerabilidade infantil, os algoritmos de recomendação e a responsabilidade de quem projeta experiências digitais.</p>
+    </article>
+    <article class="blog-preview">
+      <h3><a href="/blog/acessibilidade-comeca-no-projeto/">Acessibilidade começa no projeto, antes de virar reclamação</a></h3>
+      <p>Uma reflexão sobre Direito e Engenharia: por que o acesso precisa fazer parte dos requisitos e dos testes de um serviço digital.</p>
+    </article>
+  </div>
+  <p class="blog-more"><a href="/blog/">Ver todos os artigos do blog <span aria-hidden="true">↗</span></a></p>
+</section>
 <section id="contato">
   <div class="contato-wrap">
     <div class="reveal">
