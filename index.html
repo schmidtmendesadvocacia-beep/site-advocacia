@@ -642,6 +642,31 @@ nav .nav-links > li > details.nav-content > summary:focus-visible {
   .blog-preview-grid { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
+<style id="contact-polish">
+#contato {
+  background: radial-gradient(ellipse at 4% 10%, #56304970, transparent 58%), #291825;
+  padding-inline: max(6vw, calc((100% - 1200px) / 2));
+}
+#contato .contato-wrap { align-items: start; max-width: 1200px; margin-inline: auto; }
+#contato .contato-intro { max-width: 38ch; margin-bottom: 1.4rem; }
+#contato .contato-info-item {
+  align-items: center;
+  min-width: 0;
+  margin-bottom: .65rem;
+  padding: .7rem .85rem;
+  border: 1px solid #efcc8d38;
+  border-radius: 10px;
+  background: #382333;
+}
+#contato .contato-icon { flex-shrink: 0; }
+#contato .contato-info-label { margin-bottom: .2rem; }
+#contato .contato-form { background: #342032; border-radius: 14px; }
+#contato .btn-submit { width: 100%; text-align: center; }
+@media (max-width: 650px) {
+  #contato .form-row { grid-template-columns: minmax(0, 1fr); }
+  #contato .contato-info-val { overflow-wrap: anywhere; }
+}
+</style>
 </head>
 <body>
 
@@ -911,14 +936,14 @@ nav .nav-links > li > details.nav-content > summary:focus-visible {
   </div>
   <p class="blog-more"><a href="/blog/">Ver todos os artigos do blog <span aria-hidden="true">↗</span></a></p>
 </section>
-<section id="contato">
+<section id="contato" aria-labelledby="contato-titulo">
   <div class="contato-wrap">
     <div class="reveal">
       <div class="section-label">Fale Conosco</div>
-      <h2 class="section-title">Entre em <em>contato</em></h2>
+      <h2 class="section-title" id="contato-titulo">Entre em <em>contato</em></h2>
       <div class="divider"></div>
       <p class="contato-intro">
-        Informações sobre os canais de atendimento e consultas jurídicas do escritório.
+        Fale com o escritório pelo WhatsApp, por e-mail ou pelo formulário.
       </p>
 
       <div class="contato-info-item">
@@ -954,7 +979,7 @@ nav .nav-links > li > details.nav-content > summary:focus-visible {
           </svg>
         </div>
         <div>
-          <div class="contato-info-label">Localização</div>
+          <div class="contato-info-label">Atendimento</div>
           <div class="contato-info-val">Atendimento em todo o Brasil</div>
         </div>
       </div>
@@ -966,16 +991,16 @@ nav .nav-links > li > details.nav-content > summary:focus-visible {
         <div class="form-row">
           <div class="form-group">
             <label for="contact-name">Nome</label>
-            <input id="contact-name" name="name" type="text" placeholder="Seu nome completo" required>
+            <input id="contact-name" autocomplete="name" name="name" type="text" placeholder="Seu nome completo" required>
           </div>
           <div class="form-group">
             <label for="contact-phone">Telefone</label>
-            <input id="contact-phone" name="phone" type="tel" placeholder="(00) 00000-0000">
+            <input id="contact-phone" autocomplete="tel" name="phone" type="tel" placeholder="(00) 00000-0000">
           </div>
         </div>
         <div class="form-group">
           <label for="contact-email">E-mail</label>
-          <input id="contact-email" name="email" type="email" placeholder="seu@email.com" required>
+          <input id="contact-email" autocomplete="email" name="email" type="email" placeholder="seu@email.com" required>
         </div>
         <div class="form-group">
           <label for="contact-area">Área de interesse</label>
@@ -998,7 +1023,7 @@ nav .nav-links > li > details.nav-content > summary:focus-visible {
           <label for="contact-message">Mensagem</label>
           <textarea id="contact-message" name="message" placeholder="Descreva brevemente sua situação..." required></textarea>
         </div>
-        <button type="submit" class="btn-submit">Enviar Mensagem</button>
+        <button type="submit" class="btn-submit">Enviar mensagem</button>
       </form>
     </div>
   </div>
