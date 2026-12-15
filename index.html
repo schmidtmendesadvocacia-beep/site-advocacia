@@ -532,29 +532,53 @@ section[id] { scroll-margin-top: 105px; }
 .home-shortcuts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding: .8rem max(6vw, calc((100% - 1200px) / 2));
-  gap: .65rem;
+  gap: .85rem;
+  padding: clamp(1rem, 2.4vw, 2rem) max(6vw, calc((100% - 1200px) / 2));
   background: #24131f;
-  border-bottom: 1px solid #efcc8d38;
+  border-block: 1px solid #efcc8d38;
 }
 .home-shortcuts a {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  gap: .5rem;
-  min-height: 48px;
-  padding: .65rem .85rem;
-  border: 1px solid #efcc8d38;
-  border-radius: .5rem;
-  background: #352032;
+  gap: .85rem;
+  padding: clamp(.9rem, 2vw, 1.4rem);
+  border: 1px solid #efcc8d45;
+  border-radius: .75rem;
+  background: linear-gradient(135deg, #402538, #301c2c);
   color: #fff5ed;
-  font-size: .85rem;
-  font-weight: 600;
   text-decoration: none;
 }
-.home-shortcuts a:hover, .home-shortcuts a:focus-visible { background: #523047; }
-.home-shortcuts span { color: #efcc8d; }
-@media (max-width: 650px) {
+.home-shortcuts a:hover,
+.home-shortcuts a:focus-visible {
+  border-color: #efcc8d;
+  background: #4a2b40;
+}
+.home-shortcuts a:focus-visible {
+  outline: 2px solid #efcc8d;
+  outline-offset: 3px;
+}
+.home-shortcuts strong {
+  display: block;
+  font: 600 clamp(1.25rem, 2vw, 1.65rem)/1.06 'Cormorant Garamond', Georgia, serif;
+}
+.home-shortcuts small {
+  display: block;
+  margin-top: .42rem;
+  color: #e6cfdc;
+  font-size: .76rem;
+  line-height: 1.5;
+}
+.home-shortcut-arrow {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid #efcc8d65;
+  border-radius: 50%;
+  color: #efcc8d;
+}
+@media (max-width: 760px) {
   .home-shortcuts { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
@@ -566,7 +590,6 @@ section[id] { scroll-margin-top: 105px; }
 }
 #home .home-seal { justify-self: center; }
 #home .home-actions a { min-height: 48px; }
-.home-shortcuts a { background: #301c2c; }
 #curriculo .curriculo-text { padding: clamp(1rem,3vw,2rem); border: 1px solid #e9c88e38; border-radius: 12px; background: #2c1828; }
 #curriculo .curriculo-photo .sobre-placeholder { aspect-ratio: 4 / 5; }
 #curriculo .curriculo-photo .sobre-photo { object-position: center 28%; }
@@ -587,8 +610,6 @@ section[id] { scroll-margin-top: 105px; }
 @media (max-width:650px) {
   #home { padding-inline: 7vw; }
   #home .home-seal { right: 9%; bottom: 1.5rem; }
-  .home-shortcuts { gap: .45rem; }
-  .home-shortcuts a { min-height: 44px; }
   #curriculo .curriculo-text { padding: 1rem; }
 }
 </style>
@@ -730,9 +751,18 @@ nav .nav-links > li > details.nav-content > summary:focus-visible {
   <div class="home-seal" aria-hidden="true"><img src="assets/Gemini_Generated_Image_hbgyanhbgyanhbgy-removebg-preview.png" alt=""></div>
 </section>
 <div class="home-shortcuts" role="group" aria-label="Acessos rápidos">
-  <a href="/calculos-juridicos/">Cálculos trabalhistas <span aria-hidden="true">↗</span></a>
-  <a href="/calculadora-de-prazos/">Calculadora de prazos <span aria-hidden="true">↗</span></a>
-  <a href="/acesso/">Área do cliente <span aria-hidden="true">↗</span></a>
+  <a href="/calculos-juridicos/">
+    <span><strong>Cálculos trabalhistas</strong><small>Elaboração e revisão de cálculos</small></span>
+    <span class="home-shortcut-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a href="/calculadora-de-prazos/">
+    <span><strong>Calculadora de prazos</strong><small>Estimativa de prazos processuais</small></span>
+    <span class="home-shortcut-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a href="/acesso/">
+    <span><strong>Área do cliente</strong><small>Acesso ao portal e aos documentos</small></span>
+    <span class="home-shortcut-arrow" aria-hidden="true">↗</span>
+  </a>
 </div>
 <section id="calculos" aria-labelledby="calculos-titulo">
   <div class="calculos-feature">
