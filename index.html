@@ -688,6 +688,35 @@ nav .nav-links > li > details.nav-content > summary:focus-visible {
   #contato .contato-info-val { overflow-wrap: anywhere; }
 }
 </style>
+<style id="practice-area-controls">
+#areas .areas-grid { gap: clamp(.65rem, 1.4vw, 1.1rem); }
+#areas details.area-card { border-radius: .8rem; }
+#areas summary.area-name { border-radius: inherit; }
+#areas summary.area-name::-webkit-details-marker { display: none; }
+#areas .area-toggle {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2rem;
+  height: 2rem;
+  border: 1px solid #efcc8d69;
+  border-radius: 50%;
+  background: #21121d;
+  color: #efcc8d;
+  font: 500 1rem/1 Montserrat, sans-serif;
+}
+#areas .area-toggle::before { content: "+"; }
+#areas details[open] .area-toggle::before { content: "−"; }
+#areas details[open] .area-toggle { background: #efcc8d; color: #251420; }
+#areas details .area-desc {
+  border-top: 1px solid #efcc8d38;
+  margin: 0 1.4rem;
+  padding: .85rem 0 1.15rem;
+}
+@media (max-width: 650px) {
+  #areas summary.area-name { padding: .85rem 1rem; }
+  #areas details .area-desc { margin-inline: 1rem; }
+}
+</style>
 </head>
 <body>
 
@@ -786,43 +815,43 @@ nav .nav-links > li > details.nav-content > summary:focus-visible {
 
   <div class="areas-grid">
     <details class="area-card">
-      <summary class="area-name">Direito do Trabalho</summary>
+      <summary class="area-name">Direito do Trabalho <span class="area-toggle" aria-hidden="true"></span></summary>
       <p class="area-desc">Atuação tanto na defesa de reclamantes quanto de reclamadas, em rescisões, horas extras, assédio e demais questões laborais.</p>
     </details>
     <details class="area-card">
-      <summary class="area-name">Direito de Família</summary>
+      <summary class="area-name">Direito de Família <span class="area-toggle" aria-hidden="true"></span></summary>
       <p class="area-desc">Divórcio, guarda, alimentos, adoção, reconhecimento de paternidade e demais questões do direito de família.</p>
     </details>
     <details class="area-card">
-      <summary class="area-name">Direito das Sucessões</summary>
+      <summary class="area-name">Direito das Sucessões <span class="area-toggle" aria-hidden="true"></span></summary>
       <p class="area-desc">Inventário, testamentos, planejamento sucessório e partilha de bens com segurança jurídica.</p>
     </details>
     <details class="area-card">
-      <summary class="area-name">Direito do Consumidor</summary>
+      <summary class="area-name">Direito do Consumidor <span class="area-toggle" aria-hidden="true"></span></summary>
       <p class="area-desc">Proteção ao consumidor, vícios de produtos, cobranças indevidas, negativação indevida e danos morais.</p>
     </details>
     <details class="area-card">
-      <summary class="area-name">Direito Imobiliário</summary>
+      <summary class="area-name">Direito Imobiliário <span class="area-toggle" aria-hidden="true"></span></summary>
       <p class="area-desc">Compra e venda de imóveis, locação, usucapião, ação possessória e regularização de propriedades.</p>
     </details>
     <details class="area-card">
-      <summary class="area-name">Direito Previdenciário</summary>
+      <summary class="area-name">Direito Previdenciário <span class="area-toggle" aria-hidden="true"></span></summary>
       <p class="area-desc">Aposentadorias, benefícios por incapacidade, pensão por morte, revisões e concessões junto ao INSS.</p>
     </details>
     <details class="area-card">
-      <summary class="area-name">Direito Empresarial</summary>
+      <summary class="area-name">Direito Empresarial <span class="area-toggle" aria-hidden="true"></span></summary>
       <p class="area-desc">Recuperação judicial, Falência, contratos comerciais e compliance.</p>
     </details>
     <details class="area-card">
-      <summary class="area-name">Direito Contratual</summary>
+      <summary class="area-name">Direito Contratual <span class="area-toggle" aria-hidden="true"></span></summary>
       <p class="area-desc">Elaboração, revisão e análise de contratos civis e empresariais, com foco em segurança e clareza.</p>
     </details>
     <details class="area-card">
-      <summary class="area-name">Direito Migratório</summary>
+      <summary class="area-name">Direito Migratório <span class="area-toggle" aria-hidden="true"></span></summary>
       <p class="area-desc">Residência permanente, naturalização, regularização migratória e assessoria a estrangeiros no Brasil.</p>
     </details>
     <details class="area-card">
-      <summary class="area-name">Direito da Saúde</summary>
+      <summary class="area-name">Direito da Saúde <span class="area-toggle" aria-hidden="true"></span></summary>
       <p class="area-desc">Questões jurídicas relacionadas a planos de saúde, negativas de cobertura e acesso a tratamentos.</p>
     </details>
   </div>
