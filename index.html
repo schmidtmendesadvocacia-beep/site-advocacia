@@ -717,6 +717,51 @@ nav .nav-links > li > details.nav-content > summary:focus-visible {
   #areas details .area-desc { margin-inline: 1rem; }
 }
 </style>
+<style id="site-footer-finish">
+.site-footer {
+  display: block;
+  background: linear-gradient(125deg, #3f1025, #210b16 74%);
+  border-top: 1px solid #efcc8d55;
+  padding: clamp(2rem, 5vw, 4rem) 6vw 1.5rem;
+}
+.site-footer .footer-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 1.6rem 2rem;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+.site-footer .footer-logo {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  width: fit-content;
+  color: #efcc8d;
+  text-decoration: none;
+  line-height: 1.3;
+}
+.site-footer .footer-logo img { width: 36px; height: 52px; object-fit: contain; }
+.site-footer .footer-oab { margin: 0; text-align: left; }
+.site-footer .footer-copy {
+  grid-column: 1 / -1;
+  border-top: 1px solid #efcc8d38;
+  padding-top: 1.15rem;
+  text-align: left;
+}
+.site-footer .footer-socials { display: flex; flex-wrap: wrap; gap: .45rem; }
+.site-footer .footer-socials a { width: 44px; height: 44px; }
+.site-footer a:focus-visible { outline: 2px solid #efcc8d; outline-offset: 3px; }
+@media (max-width: 850px) {
+  .site-footer .footer-inner { grid-template-columns: minmax(0, 1fr) auto; }
+  .site-footer .footer-oab { grid-row: 2; }
+  .site-footer .footer-socials { grid-column: 2; grid-row: 1 / 3; }
+}
+@media (max-width: 580px) {
+  .site-footer .footer-inner { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .site-footer .footer-socials, .site-footer .footer-oab { grid-column: auto; grid-row: auto; }
+}
+</style>
 </head>
 <body>
 
@@ -1084,9 +1129,9 @@ nav .nav-links > li > details.nav-content > summary:focus-visible {
 </section>
 
 </main>
-<footer>
-  <div class="footer-logo">Schmidt Mendes Advocacia</div>
-  <div class="footer-copy">© 2026 Schmidt Mendes Advocacia — Todos os direitos reservados</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+  <a class="footer-logo" href="#home"><img src="/assets/Gemini_Generated_Image_hbgyanhbgyanhbgy-removebg-preview.png" alt="" width="36" height="52" loading="lazy">Schmidt Mendes Advocacia</a>
   <div class="footer-oab"> SCHMIDT MENDES SOCIEDADE INDIVIDUAL DE ADVOCACIA — OAB/SP 66.867 <br> CNPJ: 66.114.201/0001-28 </div>
   
   <div class="footer-socials">
@@ -1102,6 +1147,8 @@ nav .nav-links > li > details.nav-content > summary:focus-visible {
     <a href="mailto:escritorio@schmidtmendes.adv.br" aria-label="E-mail">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11z"></path><path d="M3.5 6.75l8.5 6 8.5-6"></path></svg>
     </a>
+  </div>
+  <div class="footer-copy">© 2026 Schmidt Mendes Advocacia — Todos os direitos reservados</div>
   </div>
 </footer>
 
