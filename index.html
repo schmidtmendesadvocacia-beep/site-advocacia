@@ -60,7 +60,7 @@
 </style>
 <style>
 /* Revisão visual da página inicial: identidade bordô, ouro e marfim */
-:root{--gold:#efcc8d;--gold-light:#ffe2af;--text-muted:#d1bdc5;--border:rgba(239,204,141,.25)}
+:root{--gold:#C9A227;--gold-light:#ffe2af;--text-muted:#d1bdc5;--border:rgba(239,204,141,.25)}
 body{background:#220914;color:#fff5ed;line-height:1.65}
 body::before{display:none}
 nav{background:#2b0b19;box-shadow:0 4px 24px #19060f55;gap:1rem;padding:.85rem max(4vw,calc((100% - 1320px)/2));border-bottom:1px solid #8c5962}
@@ -70,7 +70,7 @@ nav .nav-links a{font-size:.75rem;letter-spacing:.03em;text-transform:none;font-
 .nav-socials{gap:.35rem}
 .nav-socials a,.footer-socials a{width:36px;height:36px;border:1px solid #d9b57c38;border-radius:50%;opacity:1}
 .nav-socials a:hover,.footer-socials a:hover{background:#922556;color:#fff}
-#home{min-height:clamp(480px,72vh,720px);grid-template-columns:1.25fr .75fr;gap:clamp(2rem,7vw,7rem);padding:clamp(4rem,7.5vw,8rem) max(6vw,calc((100% - 1200px)/2));background:radial-gradient(ellipse at 82% 30%,#ab526344,transparent 52%),radial-gradient(ellipse at 10% 100%,#a2484d33,transparent 55%),linear-gradient(125deg,#350e1f,#681b3d 65%,#3a0f22);border-bottom:1px solid #e0b77699;isolation:isolate}
+#home{min-height:clamp(480px,72vh,720px);grid-template-columns:1.25fr .75fr;gap:clamp(2rem,7vw,7rem);padding:clamp(4rem,7.5vw,8rem) max(6vw,calc((100% - 1200px)/2));background:radial-gradient(ellipse at 82% 30%,#ab526344,transparent 52%),radial-gradient(ellipse at 10% 100%,#a2484d33,transparent 55%),linear-gradient(125deg,#350e1f,#511226 65%,#3a0f22);border-bottom:1px solid #e0b77699;isolation:isolate}
 #home::before{content:"";position:absolute;inset:1.15rem;border:1px solid #edce8e26;pointer-events:none;z-index:-1}
 .home-kicker{display:inline-flex;align-items:center;gap:.6rem;color:#ffe0a8;font-size:.75rem;letter-spacing:.13em}
 .home-kicker::before{content:"";width:1.7rem;height:1px;background:#edcc92}
@@ -135,7 +135,7 @@ section:not(#home){padding:clamp(3.5rem,7vw,6.5rem) max(6vw,calc((100% - 1200px)
 .contato-info-label{color:#efcd93;font-size:.7rem;letter-spacing:.1em}
 .contato-info-val{font-size:.95rem;overflow-wrap:anywhere}
 .contato-info-val a{color:inherit;text-underline-offset:.2em}
-.contato-icon{border-radius:8px;background:#681b3d}
+.contato-icon{border-radius:8px;background:#511226}
 .contato-form{padding:clamp(1rem,3vw,2rem);border:1px solid #c3939c55;background:#521530;border-radius:12px;box-shadow:0 15px 36px #1a070f33}
 .form-group label{font-size:.74rem;color:#f5dedf;letter-spacing:.05em;text-transform:none;font-weight:600}
 .form-group input,.form-group select,.form-group textarea{font-size:1rem;font-weight:400;min-height:48px;border:1px solid #c498a277;background:#350d1f;border-radius:6px}
@@ -761,6 +761,21 @@ nav .nav-links > li > details.nav-content > summary:focus-visible {
   .site-footer .footer-inner { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .site-footer .footer-socials, .site-footer .footer-oab { grid-column: auto; grid-row: auto; }
 }
+</style>
+<style id="identidade-visual-ouro">
+:root{--brand-plum:#511226;--brand-gold:#C9A227;--gold:var(--brand-gold);--border:rgba(201,162,39,.35)}
+body{background:var(--brand-plum)}
+nav{background:#35101C;border-bottom-color:var(--brand-gold)}
+#home{background:linear-gradient(125deg,#35101C,var(--brand-plum) 65%,#35101C)}
+.home-seal{background:radial-gradient(circle at 40% 28%,var(--brand-plum),#35101C 76%);border-color:var(--brand-gold)}
+#areas,#sobre,#curriculo,#calculos,#contato{background:var(--brand-plum)}
+#publicacoes,#analises{background:var(--brand-plum)!important}
+#areas details.area-card,#publicacoes article.area-card,#analises article.area-card,.calculos-feature,.contato-form{background:linear-gradient(140deg,var(--brand-plum),#35101C);border-color:rgba(201,162,39,.5)}
+#areas details.area-card:hover,#areas details.area-card[open]{background:#651A30;border-color:var(--brand-gold)}
+.section-title em,.home-brand-sub,.home-kicker,.section-label,.nav-logo,.nav-content summary{color:var(--brand-gold)}
+.home-actions .contact-action,.btn-submit{background:var(--brand-gold);border-color:var(--brand-gold);color:#211006}
+nav .nav-links .client-access{border-color:var(--brand-gold);color:var(--brand-gold)}
+footer{background:#35101C;border-top-color:var(--brand-gold)}
 </style>
 </head>
 <body>
