@@ -793,6 +793,10 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
 #sobre .office-emblem img { width: 128px; height: 180px; object-fit: contain; }
 #sobre .office-emblem span:last-child { font-size: .82rem; }
 </style>
+<style>
+@media (min-width: 1060px) { .home-shortcuts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 761px) and (max-width: 1059px) { .home-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
 </head>
 <body>
 
@@ -856,6 +860,7 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
   <div class="home-seal" aria-hidden="true"><img src="assets/Gemini_Generated_Image_hbgyanhbgyanhbgy-removebg-preview.png" alt=""></div>
 </section>
 <div class="home-shortcuts" role="group" aria-label="Acessos rápidos">
+  <a href="/guia-juridico/"><span><strong>O que aconteceu com você?</strong><small>Prepare-se para o primeiro atendimento</small></span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></a>
   <a href="/calculos-juridicos/">
     <span><strong>Cálculos trabalhistas</strong><small>Elaboração e revisão de cálculos</small></span>
     <span class="home-shortcut-arrow" aria-hidden="true">↗</span>
