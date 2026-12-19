@@ -815,6 +815,37 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
   background: #ffe2ae;
 }
 </style>
+<style id="home-contact-actions">
+#home .home-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .85rem;
+  min-height: 52px;
+  border-radius: .7rem;
+}
+#home .home-actions a span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 1.65rem;
+  height: 1.65rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: .82rem;
+}
+#home .home-actions .contact-action {
+  background: linear-gradient(120deg, #f2d6a4, #ddb166);
+  border-color: #f2d6a4;
+  box-shadow: 0 5px 16px #1b0a14ab;
+  color: #321020;
+}
+#home .home-actions .contact-action:hover { background: #ffe2ae; }
+#home .home-actions a:focus-visible { outline: 2px solid #ffe2ae; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  #home .home-actions a { transition: none; }
+  #home .home-actions a:hover { transform: none; }
+}
+</style>
 </head>
 <body>
 
