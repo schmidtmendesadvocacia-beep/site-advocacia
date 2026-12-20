@@ -846,6 +846,40 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
   #home .home-actions a:hover { transform: none; }
 }
 </style>
+<style id="office-presentation">
+#sobre .sobre-grid {
+  align-items: start;
+}
+#sobre .office-emblem {
+  gap: .85rem;
+  border: 1px solid #c9a22778;
+  background: radial-gradient(ellipse at 50% 35%, #681b3d, #511226 62%, #290c19);
+  padding: clamp(1.4rem, 4vw, 3rem) 1rem;
+}
+#sobre .office-emblem span:last-child {
+  border-top: 1px solid #c9a22778;
+  padding-top: .65rem;
+}
+#sobre .sobre-text {
+  border-inline-start: 1px solid #c9a22765;
+  padding-inline-start: clamp(1rem, 3vw, 2rem);
+}
+#sobre .profile-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .5rem .9rem;
+  border: 1px solid #c9a22792;
+  border-radius: .55rem;
+  text-decoration: none;
+}
+#sobre .profile-link:hover { background: #511226; }
+#sobre .profile-link:focus-visible { outline: 2px solid #efcc8d; outline-offset: 3px; }
+@media (max-width: 720px) {
+  #sobre .sobre-text { border-inline-start: 0; padding-inline-start: 0; }
+  #sobre .office-emblem img { width: 88px; height: 124px; }
+}
+</style>
 </head>
 <body>
 
