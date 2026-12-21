@@ -880,6 +880,23 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
   #sobre .office-emblem img { width: 88px; height: 124px; }
 }
 </style>
+<style id="editorial-navigation">
+#publicacoes { background: linear-gradient(155deg, #361225, #1d0f18 78%) !important; }
+#analises { background: #211119 !important; }
+:is(.editorial-more, .blog-more) a {
+  display: inline-flex;
+  align-items: center;
+  gap: .8rem;
+  min-height: 44px;
+  padding: .5rem .9rem;
+  border: 1px solid #efcc8d70;
+  border-radius: .55rem;
+  color: #f2d39d;
+  text-decoration: none;
+}
+:is(.editorial-more, .blog-more) a:hover { background: #511226; border-color: #efcc8d; }
+:is(.editorial-more, .blog-more) a:focus-visible { outline: 2px solid #efcc8d; outline-offset: 4px; }
+</style>
 </head>
 <body>
 
@@ -1107,7 +1124,7 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
 </article>
 
 
-</div><p class="editorial-more"><a href="/publicacoes/">Ver todas as publicações</a></p></section>
+</div><p class="editorial-more"><a href="/publicacoes/">Ver todas as publicações <span aria-hidden="true">↗</span></a></p></section>
 <section id="analises" style="padding:5rem 6vw;background:#101010;border-top:1px solid rgba(184,151,74,.25)"><div class="section-label">Editorial jurídico</div><h2 class="section-title">Análises e <em>atualidades jurídicas</em></h2><p style="margin:1rem 0 2rem;line-height:1.7">Alterações normativas, decisões judiciais e artigos técnicos, com fontes oficiais e análise de suas consequências práticas.</p><div class="areas-grid">
 <article class="area-card">
   <img class="publication-cover" src="/publicacoes/visual/consumidor.svg" alt="" width="700" height="394" loading="lazy" decoding="async">
@@ -1123,7 +1140,7 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
   <p class="area-desc">O alcance do art. 63 da Lei Brasileira de Inclusão e os cuidados para avaliar barreiras de acesso em páginas e serviços digitais.</p>
   <a href="/analises/acessibilidade-digital-sites-lei-brasileira-inclusao/" aria-label="Ler Acessibilidade digital: o que a Lei Brasileira de Inclusão exige dos sites">Ler análise</a>
 </article>
-</div><p class="editorial-more"><a href="/analises/">Ver todas as análises jurídicas</a></p></section>
+</div><p class="editorial-more"><a href="/analises/">Ver todas as análises jurídicas <span aria-hidden="true">↗</span></a></p></section>
 <section id="blog-destaques" aria-labelledby="blog-destaques-titulo">
   <h2 class="section-title" id="blog-destaques-titulo">Blog de <em>Sabrina Mendes</em></h2>
   <p class="blog-intro">Artigos de opinião sobre Direito, tecnologia e Engenharia de Computação.</p>
