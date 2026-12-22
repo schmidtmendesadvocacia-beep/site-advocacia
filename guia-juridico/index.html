@@ -33,13 +33,32 @@ details li+li{margin-top:.4rem}
 .contact{background:#efcc8d;color:#290c19;font-weight:700}
 @media(max-width:680px){.grid{grid-template-columns:1fr}}
 @media print{body,header,footer,.group{background:white;color:black}.areas,.contact{display:none}h2,a{color:black}.grid{display:block}.group{break-inside:avoid}}
+@media screen {
+  body { background: #26101c; }
+  header { border-bottom: 1px solid #c9a22745; }
+  .guide-brand { display: inline-flex; align-items: center; gap: .65rem; }
+  .guide-brand img { object-fit: contain; }
+  .guide-intro {
+    padding: clamp(1.35rem, 5vw, 3.5rem);
+    border: 1px solid #c9a22755;
+    border-radius: 1rem;
+    background: radial-gradient(ellipse at top right, #681b3d, #511226 60%, #3a1026);
+  }
+  .guide-intro .intro { margin-bottom: 0; }
+  .areas a { border-radius: 999px; background: #3f1025; }
+  .group:target { border-color: #efcc8d; }
+  summary { border-radius: .35rem; }
+  details[open] summary { color: #efcc8d; }
+}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a href="/">Schmidt Mendes Advocacia</a></div></header>
+<header><div class="wrap"><a class="guide-brand" href="/"><img src="/assets/Gemini_Generated_Image_hbgyanhbgyanhbgy-removebg-preview.png" alt="" width="30" height="42">Schmidt Mendes Advocacia</a></div></header>
 <main class="wrap">
+<div class="guide-intro">
 <h1>O que aconteceu com você?</h1>
 <p class="intro">Escolha a situação mais parecida com a sua e veja quais informações e documentos você pode reunir antes do primeiro atendimento.</p>
+</div>
 <nav class="areas" aria-label="Áreas do guia"><a href="#trabalho">Trabalho</a><a href="#familia-e-sucessoes">Família e sucessões</a><a href="#saude">Saúde</a><a href="#imobiliario">Imobiliário</a><a href="#consumidor">Consumidor</a><a href="#previdenciario">Previdenciário</a><a href="#empresarial-e-contratos">Empresarial e contratos</a><a href="#migracao">Migração</a><a href="#transito">Trânsito</a></nav>
 <div class="grid">
 <section class="group" id="trabalho" aria-labelledby="titulo-trabalho">
