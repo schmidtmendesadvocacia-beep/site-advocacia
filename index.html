@@ -897,6 +897,29 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
 :is(.editorial-more, .blog-more) a:hover { background: #511226; border-color: #efcc8d; }
 :is(.editorial-more, .blog-more) a:focus-visible { outline: 2px solid #efcc8d; outline-offset: 4px; }
 </style>
+<style id="curriculo-qualificacoes-visual">
+#curriculo .curriculo-text .qual-title { margin-bottom: .85rem; }
+#curriculo .curriculo-text ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+  padding: 0;
+  list-style: none;
+}
+#curriculo .curriculo-text li {
+  margin: 0;
+  padding: .55rem .7rem;
+  border-inline-start: 2px solid #c9a227;
+  border-radius: .25rem;
+  background: #511226;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+#curriculo .curriculo-text li::before { content: none; }
+@media (max-width: 640px) {
+  #curriculo .curriculo-text ul { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
 </head>
 <body>
 
