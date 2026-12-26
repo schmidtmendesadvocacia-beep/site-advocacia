@@ -920,6 +920,51 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
   #curriculo .curriculo-text ul { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
+<style id="home-instagram-cards">
+#publicacoes .areas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.6rem);
+}
+#publicacoes .area-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(.85rem, 1.6vw, 1.25rem);
+  border: 1px solid #c9a22755;
+  border-radius: 14px;
+  background: linear-gradient(155deg, #511226, #2c0d19);
+}
+#publicacoes .publication-cover.is-social {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  padding: .35rem;
+  margin: 0 0 1rem;
+  border-radius: 8px;
+  background: #250d15;
+}
+#publicacoes .area-card > a {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: auto;
+  color: #ffe2ad;
+}
+#publicacoes .area-card > a:focus-visible {
+  outline: 2px solid #ffe2ad;
+  outline-offset: 3px;
+}
+@media (max-width: 960px) {
+  #publicacoes .areas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  #publicacoes .areas-grid { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
 </head>
 <body>
 
