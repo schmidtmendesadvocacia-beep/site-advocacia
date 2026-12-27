@@ -965,6 +965,49 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
   #publicacoes .areas-grid { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
+<style id="home-contact-channels">
+#contato .contato-channel {
+  position: relative;
+  padding-inline-end: 2.65rem;
+  min-height: 64px;
+}
+#contato .contato-channel .contato-info-val a {
+  color: #fff4e7;
+  overflow-wrap: anywhere;
+  text-underline-offset: .22em;
+}
+#contato .contato-channel a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+}
+#contato .contato-channel::after {
+  content: "↗" / "";
+  position: absolute;
+  inset-inline-end: .9rem;
+  top: 50%;
+  translate: 0 -50%;
+  color: #f4d593;
+  pointer-events: none;
+}
+#contato .contato-channel:hover {
+  border-color: #c9a227;
+  background: #511226;
+}
+#contato .contato-channel a:focus-visible::after {
+  outline: 2px solid #f4d593;
+  outline-offset: 3px;
+}
+#contact-form-title {
+  margin: 0 0 1.15rem;
+  color: #fff4e7;
+  font: 600 clamp(1.65rem, 3vw, 2.1rem)/1.15 'Cormorant Garamond', Georgia, serif;
+}
+@media (max-width: 620px) {
+  #contato .btn-submit { width: 100%; min-height: 48px; }
+}
+</style>
 </head>
 <body>
 
@@ -1233,7 +1276,7 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
         Fale com o escritório pelo WhatsApp, por e-mail ou pelo formulário.
       </p>
 
-      <div class="contato-info-item">
+      <div class="contato-info-item contato-channel">
         <div class="contato-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
@@ -1245,7 +1288,7 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
         </div>
       </div>
 
-      <div class="contato-info-item">
+      <div class="contato-info-item contato-channel">
         <div class="contato-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
@@ -1273,7 +1316,8 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
     </div>
 
     <div class="reveal">
-      <form class="contato-form" action="https://formspree.io/f/mgojopvg" method="POST">
+      <form aria-labelledby="contact-form-title" class="contato-form" action="https://formspree.io/f/mgojopvg" method="POST">
+        <h3 id="contact-form-title">Envie sua mensagem</h3>
         <input type="hidden" name="_captcha" value="false">
         <div class="form-row">
           <div class="form-group">
