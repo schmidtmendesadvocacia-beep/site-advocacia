@@ -14,11 +14,22 @@ function syncDocumentType(){const f=$("linkForm"),other=f.elements.namedItem("ca
 $("linkForm").elements.namedItem("category").addEventListener("change",syncDocumentType);
 syncDocumentType();
 function clearEditor(){editing=null;$("linkForm").reset();syncDocumentType();$("saveLink").textContent="Salvar link"}
-function lock(){resetCaseUI();epoch++;token=null;uid=null;role=null;factor=null;challenge=null;clients=[];clearTimeout(timer);clearInvite();clearEditor();$("loginForm").reset();$("mfaForm").reset();$("inviteForm").reset();$("recipient").replaceChildren(opt("Selecione um cliente",""));$("recipientStatus").textContent="";$("toggleAccess").disabled=true;$("excludeClient").disabled=true;$("excludedList").replaceChildren();$("excludedCount").textContent="0";$("excludedDetails").open=false;$("profile").textContent="";$("heading").textContent="";$("adminLinks").replaceChildren();$("clientLinks").replaceChildren();$("admin").hidden=true;$("client").hidden=true;$("workspace").hidden=true;$("mfaForm").hidden=true;$("loginForm").hidden=false;$("login").hidden=false}
+function lock(){resetCaseUI();epoch++;token=null;uid=null;role=null;factor=null;challenge=null;clients=[];clearTimeout(timer);clearInvite();clearEditor();$("loginForm").reset();$("mfaForm").reset();$("inviteForm").reset();$("passwordForm").reset();$("passwordSettings").open=false;$("passwordStatus").textContent="";$("recipient").replaceChildren(opt("Selecione um cliente",""));$("recipientStatus").textContent="";$("toggleAccess").disabled=true;$("excludeClient").disabled=true;$("excludedList").replaceChildren();$("excludedCount").textContent="0";$("excludedDetails").open=false;$("profile").textContent="";$("heading").textContent="";$("adminLinks").replaceChildren();$("clientLinks").replaceChildren();$("admin").hidden=true;$("client").hidden=true;$("workspace").hidden=true;$("mfaForm").hidden=true;$("loginForm").hidden=false;$("login").hidden=false}
 function endSession(message){const old=token;lock();if(old)fetch(cfg.url+"/auth/v1/logout?scope=local",{method:"POST",headers:{apikey:cfg.publishableKey,Authorization:"Bearer "+old},credentials:"omit",cache:"no-store",redirect:"error",referrerPolicy:"no-referrer"}).catch(()=>{});say(message)}
 function idle(){clearTimeout(timer);if(token)timer=setTimeout(()=>endSession("Sessão encerrada por inatividade."),600000)}
 ["pointerdown","keydown"].forEach(x=>document.addEventListener(x,idle,{passive:true}));
-async function api(path,{method="GET",body,auth=true,representation=false}={}){const e=epoch,headers={apikey:cfg.publishableKey,Accept:"application/json"};if(auth){if(!token)throw Error("Sessão encerrada.");headers.Authorization="Bearer "+token}if(body!==undefined)headers["Content-Type"]="application/json";if(representation)headers.Prefer="return=representation";const r=await fetch(cfg.url+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),credentials:"omit",cache:"no-store",redirect:"error",referrerPolicy:"no-referrer"});if(e!==epoch)throw Error("Sessão encerrada.");if(!r.ok){if(path==="/functions/v1/portal-create-client"){const x=await r.json().catch(()=>null);if(x&&typeof x.error==="string")throw Error(x.error);throw Error("Não foi possível gerar o convite.")}if(auth&&(r.status===401||r.status===403)){lock();throw Error("Sessão encerrada ou acesso não autorizado.")}throw Error("Operação não concluída. Confira os dados e permissões.")}const t=await r.text();return t?JSON.parse(t):null}
+async function api(path,{method="GET",body,auth=true,representation=false}={}){const e=epoch,headers={apikey:cfg.publishableKey,Accept:"application/json"};if(auth){if(!token)throw Error("Sessão encerrada.");headers.Authorization="Bearer "+token}if(body!==undefined)headers["Content-Type"]="application/json";if(representation)headers.Prefer="return=representation";const r=await fetch(cfg.url+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),credentials:"omit",cache:"no-store",redirect:"error",referrerPolicy:"no-referrer"});if(e!==epoch)throw Error("Sessão encerrada.");if(!r.ok){
+ if(path==="/rest/v1/rpc/portal_delete_excluded_client"&&r.status===400){
+  const issue=await r.json().catch(()=>null);
+  if(issue?.code==="P0001"&&issue.message.startsWith("A conta possui arquivos"))throw Error(issue.message);
+ }
+ if(path==="/auth/v1/user"&&method==="PUT"&&r.status!==401&&r.status!==403){
+  const issue=await r.json().catch(()=>null);
+  if(issue?.error_code==="same_password")throw Error("Escolha uma senha diferente da atual.");
+  if(issue?.error_code==="reauthentication_needed")throw Error("Entre novamente no portal antes de trocar sua senha.");
+  throw Error("Não foi possível atualizar a senha. Confira os requisitos e tente novamente.");
+ }
+ if(path==="/functions/v1/portal-create-client"){const x=await r.json().catch(()=>null);if(x&&typeof x.error==="string")throw Error(x.error);throw Error("Não foi possível gerar o convite.")}if(auth&&(r.status===401||r.status===403)){lock();throw Error("Sessão encerrada ou acesso não autorizado.")}throw Error("Operação não concluída. Confira os dados e permissões.")}const t=await r.text();return t?JSON.parse(t):null}
 async function run(action,report=say){if(busy)return;busy=true;$("recipient").disabled=true;$("updateCase").disabled=true;try{await action()}catch(e){report(e.message||"Operação não concluída.")}finally{busy=false;$("recipient").disabled=false;$("updateCase").disabled=false}}
 function current(){return clients.find(p=>p.user_id===$("recipient").value)}
 async function loadClients(){if(role!=="admin")return;const previous=$("recipient").value;const all=await api("/rest/v1/access_profiles?select=user_id,display_name,active,client_email,excluded_at&role=eq.client&order=display_name.asc");clients=all.filter(p=>!p.excluded_at);renderExcluded(all.filter(p=>p.excluded_at));$("recipient").replaceChildren(opt("Selecione um cliente",""),...clients.map(p=>opt(p.display_name+" · "+(p.client_email||p.user_id.slice(0,8))+(p.active?"":" (bloqueado)"),p.user_id)));$("recipient").value=previous;statusClient()}
@@ -60,5 +71,35 @@ $("clearUpdate").addEventListener("click",()=>{if(!busy)clearUpdateForm()});
 $("updateCase").addEventListener("change",()=>{clearUpdateForm();run(loadAdminUpdates)});
 $("refreshCases").addEventListener("click",()=>run(loadClientCases));
 
-function renderExcluded(rows){const root=$("excludedList");root.replaceChildren();$("excludedCount").textContent=String(rows.length);if(!rows.length){root.append(el("p","Nenhum cliente excluído.","muted"));return}for(const p of rows){const c=el("article",undefined,"record");c.append(el("h3",p.display_name),el("p",p.client_email||"E-mail não informado","muted"),btn("Restaurar cadastro",()=>run(async()=>{if(role!=="admin"||!confirm("Restaurar o cadastro de "+p.display_name+"? O acesso continuará bloqueado até você reativá-lo."))return;const ok=await api("/rest/v1/rpc/portal_set_client_excluded",{method:"POST",body:{target:p.user_id,excluded:false}});if(ok!==true)throw Error("Não foi possível restaurar.");clearEditor();resetCaseUI();await loadClients();await loadAdminLinks();await loadAdminCases();say("Cadastro restaurado. O acesso continua bloqueado.")})));root.append(c)}}
+function renderExcluded(rows){const root=$("excludedList");root.replaceChildren();$("excludedCount").textContent=String(rows.length);if(!rows.length){root.append(el("p","Nenhum cliente excluído.","muted"));return}for(const p of rows){const c=el("article",undefined,"record");c.append(el("h3",p.display_name),el("p",p.client_email||"E-mail não informado","muted"),btn("Restaurar cadastro",()=>run(async()=>{if(role!=="admin"||!confirm("Restaurar o cadastro de "+p.display_name+"? O acesso continuará bloqueado até você reativá-lo."))return;const ok=await api("/rest/v1/rpc/portal_set_client_excluded",{method:"POST",body:{target:p.user_id,excluded:false}});if(ok!==true)throw Error("Não foi possível restaurar.");clearEditor();resetCaseUI();await loadClients();await loadAdminLinks();await loadAdminCases();say("Cadastro restaurado. O acesso continua bloqueado.")})));const remove=btn("Excluir permanentemente",()=>run(async()=>{
+ if(role!=="admin")return;
+ const confirmation=prompt("Excluir permanentemente "+p.display_name+"? A conta, os processos, os andamentos e os links cadastrados no portal serão apagados. Os arquivos do Google Drive são gerenciados no próprio Drive. Para confirmar, digite EXCLUIR.");
+ if(confirmation!=="EXCLUIR")return;
+ const ok=await api("/rest/v1/rpc/portal_delete_excluded_client",{method:"POST",body:{target:p.user_id}});
+ if(ok!==true)throw Error("O cadastro já foi removido ou precisa estar excluído e bloqueado.");
+ await loadClients();
+ say("Cliente excluído permanentemente do portal.");
+}));
+remove.classList.add("delete-client");
+c.append(remove);
+root.append(c)}}
 $("excludeClient").addEventListener("click",()=>run(async()=>{const p=current();if(role!=="admin"||!p)return;if(!confirm("Excluir "+p.display_name+" da lista de clientes? O acesso ao portal será bloqueado e o histórico será preservado. Você deverá revogar separadamente as permissões do Google Drive."))return;const ok=await api("/rest/v1/rpc/portal_set_client_excluded",{method:"POST",body:{target:p.user_id,excluded:true}});if(ok!==true)throw Error("Não foi possível excluir.");$("recipient").value="";clearEditor();resetCaseUI();await loadClients();await loadAdminLinks();await loadAdminCases();say("Cliente excluído da lista e acesso ao portal bloqueado.")}));
+
+$("passwordForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const form=e.currentTarget;
+ run(async()=>{
+  if(role!=="client")return;
+  $("passwordStatus").textContent="";
+  const fields=new FormData(form);
+  const password=String(fields.get("password")||"");
+  if(password!==String(fields.get("confirm")))throw Error("As duas senhas precisam ser iguais.");
+  if(password.length<16||!/[A-Z]/.test(password)||!/[a-z]/.test(password)||!/[0-9]/.test(password)||!/[^A-Za-z0-9\s]/.test(password))throw Error("Use ao menos 16 caracteres, com maiúscula, minúscula, número e símbolo.");
+  if(!confirm("Alterar sua senha e sair do portal?"))return;
+  await api("/auth/v1/user",{method:"PUT",body:{password}});
+  endSession("Senha alterada. Entre novamente com a nova senha.");
+ },message=>{
+  if(role==="client")$("passwordStatus").textContent=message;
+  else say(message);
+ });
+});
