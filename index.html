@@ -533,21 +533,22 @@ section[id] { scroll-margin-top: 105px; }
 <style id="home-shortcuts-style">
 .home-shortcuts {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .85rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.75rem, 1.4vw, 1.1rem);
   padding: clamp(1rem, 2.4vw, 2rem) max(6vw, calc((100% - 1200px) / 2));
-  background: #2c0b1a;
-  border-block: 1px solid #efcc8d38;
+  background: linear-gradient(180deg, #350e20, #280b17);
+  border-block: 1px solid #c9a22750;
 }
 .home-shortcuts a {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: .85rem;
-  padding: clamp(.9rem, 2vw, 1.4rem);
+  gap: .65rem;
+  min-height: 6.5rem;
+  padding: clamp(.85rem, 1.4vw, 1.2rem);
   border: 1px solid #efcc8d45;
-  border-radius: .75rem;
-  background: linear-gradient(135deg, #51142f, #3d0f24);
+  border-radius: .9rem;
+  background: linear-gradient(145deg, #511226, #39101f);
   color: #fff5ed;
   text-decoration: none;
 }
@@ -580,8 +581,12 @@ section[id] { scroll-margin-top: 105px; }
   border-radius: 50%;
   color: #efcc8d;
 }
-@media (max-width: 760px) {
+@media (max-width: 1059px) {
+  .home-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
   .home-shortcuts { grid-template-columns: minmax(0, 1fr); }
+  .home-shortcuts a { min-height: 4.5rem; }
 }
 </style>
 <style id="home-editorial-finish">
@@ -794,10 +799,6 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
 }
 #sobre .office-emblem img { width: 128px; height: 180px; object-fit: contain; }
 #sobre .office-emblem span:last-child { font-size: .82rem; }
-</style>
-<style>
-@media (min-width: 1060px) { .home-shortcuts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (min-width: 761px) and (max-width: 1059px) { .home-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
 <style id="home-guide-highlight">
 .home-shortcuts .home-guide-shortcut {
