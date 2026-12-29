@@ -1009,6 +1009,29 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
   #contato .btn-submit { width: 100%; min-height: 48px; }
 }
 </style>
+<style id="office-reading-layout">
+#sobre .sobre-grid {
+  max-width: 1150px;
+  margin-inline: auto;
+  gap: clamp(1.5rem, 4vw, 3.75rem);
+}
+#sobre .sobre-text > p {
+  max-width: 66ch;
+  line-height: 1.75;
+  margin-block: 0 1rem;
+}
+#sobre .sobre-text > p:last-child { margin-block: 1.45rem 0; }
+#sobre .profile-link {
+  gap: .7rem;
+  color: #f6d697;
+  background: #36101e;
+}
+#sobre .profile-link:hover { border-color: #f6d697; }
+@media (max-width: 760px) {
+  #sobre .sobre-text { grid-row: 1; }
+  #sobre .office-emblem { width: 100%; }
+}
+</style>
 </head>
 <body>
 
@@ -1180,7 +1203,7 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
       <p>Prestamos assessoria jurídica a pessoas, famílias e empresas em todo o Brasil. Nosso trabalho inclui orientação jurídica, análise e elaboração de contratos, negociação de acordos e representação em processos judiciais.</p>
       <p>Atuamos em áreas como Direito do Trabalho, Família e Sucessões, Imobiliário, Consumidor, Previdenciário e Saúde. Também elaboramos e revisamos cálculos trabalhistas para advogados e escritórios.</p>
       <p>Contamos com advogadas e advogados parceiros de diferentes áreas. Conforme a necessidade de cada caso, trabalhamos em colaboração para reunir a experiência jurídica adequada à demanda.</p>
-      <p><a class="profile-link" href="#areas">Conheça nossas áreas de atuação</a></p>
+      <p><a class="profile-link" href="#areas">Conheça nossas áreas de atuação <span aria-hidden="true">↓</span></a></p>
     </div>
   </div>
 </section>
