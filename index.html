@@ -1032,6 +1032,29 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
   #sobre .office-emblem { width: 100%; }
 }
 </style>
+<style id="home-first-visit">
+#encontre-sua-situacao {
+  scroll-margin-top: 6rem;
+  padding: clamp(2.5rem, 5vw, 4.5rem) max(6vw, calc((100% - 1200px) / 2));
+  background: linear-gradient(165deg, #511226, #2e0e1a);
+  border-block: 1px solid #c9a22750;
+}
+#encontre-sua-situacao > p { color: #f1dce5; margin: .7rem 0 1.4rem; }
+#encontre-sua-situacao .home-shortcuts {
+  padding: 0;
+  background: none;
+  border: 0;
+  margin-bottom: 1.45rem;
+}
+#encontre-sua-situacao .profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  color: #f6d697;
+}
+#encontre-sua-situacao a:focus-visible { outline: 2px solid #f6d697; outline-offset: 4px; }
+</style>
 </head>
 <body>
 
@@ -1085,40 +1108,25 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
     <p class="home-kicker">Atendimento em todo o Brasil</p>
     <h1>Schmidt<br><em>Mendes</em></h1>
     <p class="home-brand-sub">Advocacia</p>
-    <p class="home-intro">Assessoria jurídica judicial e extrajudicial para pessoas, famílias e empresas.</p>
+    <p class="home-intro">Orientação e representação jurídica para questões de família, inventários, imóveis, trabalho e outras situações do dia a dia.</p>
     <div class="home-actions">
       <a class="contact-action" href="https://wa.me/5511991255327">Falar pelo WhatsApp <span aria-hidden="true">↗</span></a>
-      <a href="#areas">Ver áreas de atuação <span aria-hidden="true">↓</span></a>
+      <a href="#encontre-sua-situacao">Encontre sua situação <span aria-hidden="true">↓</span></a>
     </div>
     <div class="home-credentials"><span>OAB/SP 66.867</span></div>
   </div>
   <div class="home-seal" aria-hidden="true"><img src="assets/Gemini_Generated_Image_hbgyanhbgyanhbgy-removebg-preview.png" alt=""></div>
 </section>
-<div class="home-shortcuts" role="group" aria-label="Acessos rápidos">
-  <a class="home-guide-shortcut" href="/guia-juridico/"><span><strong>O que aconteceu com você?</strong><small>Prepare-se para o primeiro atendimento</small></span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></a>
-  <a href="/calculos-juridicos/">
-    <span><strong>Cálculos trabalhistas</strong><small>Elaboração e revisão de cálculos</small></span>
-    <span class="home-shortcut-arrow" aria-hidden="true">↗</span>
-  </a>
-  <a href="/calculadora-de-prazos/">
-    <span><strong>Calculadora de prazos</strong><small>Estimativa de prazos processuais</small></span>
-    <span class="home-shortcut-arrow" aria-hidden="true">↗</span>
-  </a>
-  <a href="/acesso/">
-    <span><strong>Área do cliente</strong><small>Acesso ao portal e aos documentos</small></span>
-    <span class="home-shortcut-arrow" aria-hidden="true">↗</span>
-  </a>
-</div>
-<section id="calculos" aria-labelledby="calculos-titulo">
-  <div class="calculos-feature">
-    <div class="calculos-copy">
-      <h2 id="calculos-titulo" class="section-title">Cálculos <em>Trabalhistas</em></h2>
-      <p><strong>Sabrina Mendes, advogada especialista em cálculos trabalhistas.</strong></p>
-      <p>Elaboração, liquidação e revisão de cálculos para advogados, escritórios, pessoas e empresas, com atendimento em todo o Brasil.</p>
-      <div class="home-actions"><a class="contact-action" href="/calculos-juridicos/">Conheça os serviços de cálculos</a></div>
-    </div>
-    <img class="calculos-portrait" src="/assets/sabrina-mendes-calculos.webp" alt="Dra. Sabrina Mendes" width="1122" height="1402" loading="lazy" decoding="async">
+<section id="encontre-sua-situacao" aria-labelledby="situacao-titulo">
+  <h2 class="section-title" id="situacao-titulo">Como podemos <em>ajudar?</em></h2>
+  <p>Escolha a situação mais próxima da sua para saber por onde começar.</p>
+  <div class="home-shortcuts">
+    <a href="/guia-juridico/#familia-e-sucessoes"><span><strong>Preciso fazer um inventário</strong><small>Herança e partilha de bens</small></span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></a>
+    <a href="/guia-juridico/#imobiliario"><span><strong>Tenho um problema com um imóvel</strong><small>Compra, locação ou regularização</small></span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></a>
+    <a href="/guia-juridico/#trabalho"><span><strong>Fui demitido</strong><small>Verbas rescisórias e direitos no trabalho</small></span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></a>
+    <a href="/guia-juridico/#saude"><span><strong>Preciso de ajuda com uma questão de saúde</strong><small>Acesso a tratamentos e atendimento</small></span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></a>
   </div>
+  <a class="profile-link" href="/guia-juridico/">Ver outras situações <span aria-hidden="true">↗</span></a>
 </section>
 <section id="areas">
   <div class="areas-intro reveal">
@@ -1247,6 +1255,32 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
   </div>
 </section>
 
+<div class="home-shortcuts" role="group" aria-label="Acessos rápidos">
+  <a class="home-guide-shortcut" href="/guia-juridico/"><span><strong>O que aconteceu com você?</strong><small>Prepare-se para o primeiro atendimento</small></span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></a>
+  <a href="/calculos-juridicos/">
+    <span><strong>Cálculos trabalhistas</strong><small>Elaboração e revisão de cálculos</small></span>
+    <span class="home-shortcut-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a href="/calculadora-de-prazos/">
+    <span><strong>Calculadora de prazos</strong><small>Estimativa de prazos processuais</small></span>
+    <span class="home-shortcut-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a href="/acesso/">
+    <span><strong>Área do cliente</strong><small>Acesso ao portal e aos documentos</small></span>
+    <span class="home-shortcut-arrow" aria-hidden="true">↗</span>
+  </a>
+</div>
+<section id="calculos" aria-labelledby="calculos-titulo">
+  <div class="calculos-feature">
+    <div class="calculos-copy">
+      <h2 id="calculos-titulo" class="section-title">Cálculos <em>Trabalhistas</em></h2>
+      <p><strong>Sabrina Mendes, advogada especialista em cálculos trabalhistas.</strong></p>
+      <p>Elaboração, liquidação e revisão de cálculos para advogados, escritórios, pessoas e empresas, com atendimento em todo o Brasil.</p>
+      <div class="home-actions"><a class="contact-action" href="/calculos-juridicos/">Conheça os serviços de cálculos</a></div>
+    </div>
+    <img class="calculos-portrait" src="/assets/sabrina-mendes-calculos.webp" alt="Dra. Sabrina Mendes" width="1122" height="1402" loading="lazy" decoding="async">
+  </div>
+</section>
 <section id="publicacoes" style="padding:5rem 6vw;background:#151515"><div class="section-label">Conteúdo jurídico</div><h2 class="section-title">Publicações do <em>Instagram</em></h2><p style="margin:1rem 0 2rem;line-height:1.7">Acompanhe os posts, carrosséis e vídeos do Instagram do escritório, incluindo as séries Direito na Cultura Pop e Direito em Modo Gamer.</p><div class="areas-grid">
 <article class="area-card"><img class="publication-cover is-social" src="/assets/instagram/18167587198504137.webp" alt="" loading="lazy" decoding="async"><div class="home-editorial-meta">Institucional · <time datetime="2026-12-27">27/12/2026</time> · Imagem</div><h3 class="area-name">Quem somos? Conheça a Schmidt Mendes Advocacia</h3><p class="area-desc">Direito, tecnologia, acessibilidade e inclusão em linguagem simples.</p><a href="https://www.instagram.com/p/Dhb9593E29Z/" aria-label="Ver no Instagram: Quem somos? Conheça a Schmidt Mendes Advocacia">Ver no Instagram</a></article>
 <article class="area-card"><img class="publication-cover is-social" src="/assets/instagram/17931818613446283.webp" alt="" loading="lazy" decoding="async"><div class="home-editorial-meta">Direito na Cultura Pop · <time datetime="2026-12-24">24/12/2026</time> · Carrossel</div><h3 class="area-name">O Grinch e o Direito brasileiro: parte 2</h3><p class="area-desc">O outro lado da história, com reflexões sobre bullying, sossego e proteção à infância.</p><a href="https://www.instagram.com/p/DhVccuwFUZC/" aria-label="Ver no Instagram: O Grinch e o Direito brasileiro: parte 2">Ver no Instagram</a></article>
