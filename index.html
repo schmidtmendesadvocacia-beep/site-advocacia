@@ -1055,6 +1055,25 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
 }
 #encontre-sua-situacao a:focus-visible { outline: 2px solid #f6d697; outline-offset: 4px; }
 </style>
+<style id="practice-card-reading">
+#areas .areas-grid { max-width: 1200px; margin-inline: auto; }
+#areas summary.area-name { cursor: pointer; }
+#areas details.area-card > p.area-desc + p.area-desc {
+  border-top: 0;
+  padding-top: 0;
+}
+#areas details .profile-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .4rem .8rem;
+  border: 1px solid #c9a22786;
+  border-radius: .5rem;
+  background: #39101f;
+  color: #ffe2a8;
+}
+#areas details .profile-link:hover { border-color: #ffe2a8; }
+</style>
 </head>
 <body>
 
@@ -1439,26 +1458,6 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
 </footer>
 
 <script>
-for (const card of document.querySelectorAll('#areas details')) {
-  let preview = false;
-  const summary = card.querySelector('summary');
-  card.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse' && !card.open) {
-      preview = true;
-      card.open = true;
-    }
-  });
-  card.addEventListener('pointerleave', () => {
-    if (preview) card.open = false;
-    preview = false;
-  });
-  summary.addEventListener('click', event => {
-    if (preview) {
-      event.preventDefault();
-      preview = false;
-    }
-  });
-}
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = menuButton.closest('nav');
 menuButton.hidden = false;
