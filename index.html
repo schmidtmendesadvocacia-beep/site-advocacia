@@ -1074,6 +1074,31 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
 }
 #areas details .profile-link:hover { border-color: #ffe2a8; }
 </style>
+<style id="analysis-home-reading">
+#analises { padding-block: clamp(3rem, 6vw, 5rem) !important; }
+#analises .areas-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.65rem);
+}
+#analises article.area-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.1rem, 2.8vw, 2rem);
+  border-top: 2px solid #c9a227;
+}
+#analises article .area-name { margin-block: .65rem .45rem; }
+#analises article .area-desc { margin-bottom: 1.25rem; }
+#analises article.area-card > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: auto;
+}
+@media (max-width: 680px) {
+  #analises .areas-grid { grid-template-columns: 1fr; }
+}
+</style>
 </head>
 <body>
 
@@ -1314,14 +1339,12 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
 </div><p class="editorial-more"><a href="/publicacoes/">Ver todas as publicações <span aria-hidden="true">↗</span></a></p></section>
 <section id="analises" style="padding:5rem 6vw;background:#101010;border-top:1px solid rgba(184,151,74,.25)"><div class="section-label">Editorial jurídico</div><h2 class="section-title">Análises e <em>atualidades jurídicas</em></h2><p style="margin:1rem 0 2rem;line-height:1.7">Alterações normativas, decisões judiciais e artigos técnicos, com fontes oficiais e análise de suas consequências práticas.</p><div class="areas-grid">
 <article class="area-card">
-  <img class="publication-cover" src="/publicacoes/visual/tecnologia.svg" alt="" width="700" height="394" loading="lazy" decoding="async">
   <div class="home-editorial-meta">Análise jurídica · Processo Civil e tecnologia · <time datetime="2026-12-27">27/12/2026</time></div>
   <h3 class="area-name">STJ estreia sessão virtual especial para agravos da Presidência</h3>
   <p class="area-desc">Entenda quais recursos entram nesse rito, o que significa a retirada de pauta e o que a primeira sessão mostrou.</p>
   <a href="/analises/sessoes-virtuais-agravos-presidencia-stj/" aria-label="Ler STJ estreia sessão virtual especial para agravos da Presidência">Ler análise</a>
 </article>
 <article class="area-card">
-  <img class="publication-cover" src="/publicacoes/visual/tecnologia.svg" alt="" width="700" height="394" loading="lazy" decoding="async">
   <div class="home-editorial-meta">Análise jurídica · Processo Civil e tecnologia · <time datetime="2026-12-23">23/12/2026</time></div>
   <h3 class="area-name">Recesso forense de 2026: como ficam os prazos no STJ?</h3>
   <p class="area-desc">Veja o período de suspensão no STJ, o que funciona em plantão e quais datas conferir antes de contar um prazo.</p>
