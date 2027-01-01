@@ -1120,52 +1120,38 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
 #blog-destaques .blog-preview h3 a:focus-visible::after { outline: 2px solid #f6d697; outline-offset: 3px; }
 #blog-destaques .blog-preview-read { margin-top: auto; padding-top: 1rem; color: #f6d697; font-size: .88rem; }
 </style>
-</head>
+<link rel="stylesheet" href="/assets/navegacao.css?v=20270101"><script src="/assets/navegacao.js?v=20270101" defer></script></head>
 <body>
 
 <a class="skip-link" href="#principal">Pular para o conteúdo</a>
-<nav aria-label="Menu principal">
-  <a class="nav-logo" href="#home" style="text-decoration:none">
-    <img class="nav-logo-img" src="assets/Gemini_Generated_Image_hbgyanhbgyanhbgy-removebg-preview.png" alt="Logo Schmidt Mendes">
-    <span>Schmidt Mendes</span>
-  </a>
-    <button class="menu-toggle" type="button" hidden aria-expanded="false" aria-controls="menu-principal">Menu ☰</button>
-  <ul id="menu-principal" class="nav-links">
-    <li><a href="#home">Início</a></li>
-    <li><a href="#sobre">O escritório</a></li>
-    <li><a href="#areas">Áreas</a></li>
-    <li><a href="/calculos-juridicos/">Cálculos Trabalhistas</a></li>
-    <li><a href="/portal-juridico/">Portal jurídico</a></li>
-    <li><a href="/calculadora-de-prazos/">Calculadora de prazos</a></li>
-    <li class="nav-content-item">
-      <details class="nav-content">
-        <summary>Conteúdos</summary>
-        <ul class="nav-content-links">
-          <li><a href="/publicacoes/">Publicações</a></li>
+<header class="sm-site-header">
+  <div class="sm-nav-inner">
+    <a class="sm-brand" href="/" aria-label="Schmidt Mendes Advocacia, início"><img src="/assets/Gemini_Generated_Image_hbgyanhbgyanhbgy-removebg-preview.png" alt=""><span>Schmidt Mendes<small>ADVOCACIA</small></span></a>
+    <a class="sm-client" href="/acesso/">Portal do cliente</a>
+    <button type="button" class="sm-menu-toggle" aria-controls="sm-menu-principal" aria-expanded="false" hidden>Menu <span aria-hidden="true">☰</span></button>
+    <nav class="sm-site-nav" id="sm-menu-principal" aria-label="Navegação principal">
+      <ul class="sm-menu">
+        <li><a href="/#areas">Áreas de atuação</a></li>
+        <li><a href="/#sobre">O escritório</a></li>
+        <li><a href="/calculos-juridicos/">Cálculos trabalhistas</a></li>
+        <li><details><summary>Ferramentas</summary><ul class="sm-submenu">
+          <li><a href="/portal-juridico/">Portal jurídico</a></li>
+          <li><a href="/guia-juridico/">Guia de direitos</a></li>
+          <li><a href="/central-de-calculadoras/">Calculadoras jurídicas</a></li>
+          <li><a href="/calculadora-de-prazos/">Calculadora de prazos</a></li>
+          <li><a href="/dicionario-juridico/">Dicionário jurídico</a></li>
+          <li><a href="/portal-do-cliente/">Orientações para clientes</a></li>
+        </ul></details></li>
+        <li><details><summary>Conteúdos</summary><ul class="sm-submenu">
+          <li><a href="/publicacoes/">Publicações do Instagram</a></li>
           <li><a href="/analises/">Análises jurídicas</a></li>
           <li><a href="/blog/">Blog</a></li>
-        </ul>
-      </details>
-    </li>
-    <li><a href="#contato">Contato</a></li>
-    <li><a class="client-access" href="/acesso/">Área do cliente</a></li>
-  </ul>
-
-  <div class="nav-socials">
-    <a href="https://www.linkedin.com/company/schmidt-mendes-advocacia" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v16H4z"></path><path d="M8 10.5c0-1.38-1.12-2.5-2.5-2.5S3 9.12 3 10.5 4.12 13 5.5 13 8 11.88 8 10.5z"></path><path d="M10 20V8h4v1.6c.9-1.3 3-1.4 3 1.2V20h-4v-5.4c0-1.3 0-3-1.8-3s-2 1.3-2 2.9V20H10z"></path></svg>
-    </a>
-    <a href="https://www.instagram.com/schmidtmendes.advocacia/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"></rect><circle cx="12" cy="12" r="3.5"></circle><circle cx="17.5" cy="6.5" r="1"></circle></svg>
-    </a>
-    <a href="https://wa.me/5511991255327" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.04C6.47 2.04 2 6.49 2 12.02c0 2.12.7 4.09 1.88 5.69L2 22l4.58-1.45A9.94 9.94 0 0 0 12 21.98c5.53 0 10-4.45 10-9.96S17.53 2.04 12 2.04zm0 16.6c-1.03 0-2.03-.27-2.92-.77l-.21-.12-2.72.86.92-2.65-.14-.28A6.91 6.91 0 0 1 5.07 12c0-3.83 3.1-6.94 6.93-6.94 3.83 0 6.93 3.1 6.93 6.94S15.83 18.64 12 18.64zm3.11-4.5c-.16-.1-.94-.46-1.09-.52-.15-.06-.26-.1-.37.1-.1.16-.37.52-.45.63-.08.14-.17.17-.32.06-.14-.1-.61-.22-1.16-.72-.43-.38-.72-.84-.8-1-.08-.16-.01-.24.06-.32.06-.06.13-.14.2-.21.06-.05.08-.09.12-.15.04-.06.02-.12 0-.17-.02-.05-.37-.9-.51-1.24-.14-.31-.28-.27-.37-.27-.09 0-.19 0-.29 0-.1 0-.24.03-.37.18-.12.15-.46.45-.46 1.1 0 .64.47 1.26.53 1.35.05.1.92 1.45 2.22 2.03 1.29.58 1.29.39 1.53.37.24-.02.78-.32.89-.63.11-.31.11-.59.08-.64-.03-.05-.14-.08-.29-.14z"></path></svg>
-    </a>
-    <a href="mailto:escritorio@schmidtmendes.adv.br" aria-label="E-mail">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11z"></path><path d="M3.5 6.75l8.5 6 8.5-6"></path></svg>
-    </a>
+        </ul></details></li>
+        <li><a href="/#contato">Contato</a></li>
+      </ul>
+    </nav>
   </div>
-</nav>
+</header>
 
 <main id="principal">
 <section id="home">
@@ -1176,7 +1162,7 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
     <p class="home-intro">Orientação e representação jurídica para questões de família, inventários, imóveis, trabalho e outras situações do dia a dia.</p>
     <div class="home-actions">
       <a class="contact-action" href="https://wa.me/5511991255327">Falar pelo WhatsApp <span aria-hidden="true">↗</span></a>
-      <a href="#encontre-sua-situacao">Encontre sua situação <span aria-hidden="true">↓</span></a>
+      <a href="#areas">Ver áreas de atuação <span aria-hidden="true">↓</span></a>
     </div>
     <div class="home-credentials"><span>OAB/SP 66.867</span></div>
   </div>
@@ -1190,6 +1176,7 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
     <a href="/guia-juridico/#imobiliario"><span><strong>Tenho um problema com um imóvel</strong><small>Compra, locação ou regularização</small></span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></a>
     <a href="/guia-juridico/#trabalho"><span><strong>Fui demitido</strong><small>Verbas rescisórias e direitos no trabalho</small></span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></a>
     <a href="/guia-juridico/#saude"><span><strong>Preciso de ajuda com uma questão de saúde</strong><small>Acesso a tratamentos e atendimento</small></span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></a>
+    <a href="/areas/penal-trabalhista/"><span><strong>Preciso de orientação sobre uma questão criminal no trabalho</strong><small>Direito Penal Trabalhista</small></span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></a>
   </div>
   <a class="profile-link" href="/guia-juridico/">Ver outras situações <span aria-hidden="true">↗</span></a>
 </section>
@@ -1203,62 +1190,62 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
   </div>
 
   <div class="areas-grid">
-    <details class="area-card">
+    <details class="area-card" name="areas-de-atuacao">
       <summary class="area-name">Direito do Trabalho <span class="area-toggle" aria-hidden="true"></span></summary>
       <p class="area-desc">Atuação tanto na defesa de reclamantes quanto de reclamadas, em rescisões, horas extras, assédio e demais questões laborais.</p>
       <p class="area-desc"><a class="profile-link" href="/areas/trabalho/">Saiba mais sobre Direito do Trabalho</a></p>
     </details>
-    <details class="area-card">
+    <details class="area-card sm-penal" name="areas-de-atuacao">
       <summary class="area-name">Direito Penal Trabalhista <span class="area-toggle" aria-hidden="true"></span></summary>
       <p class="area-desc">Orientação e defesa em investigações e processos criminais relacionados ao ambiente e às relações de trabalho.</p>
       <p class="area-desc"><a class="profile-link" href="/areas/penal-trabalhista/">Saiba mais sobre Direito Penal Trabalhista</a></p>
     </details>
-    <details class="area-card">
+    <details class="area-card" name="areas-de-atuacao">
       <summary class="area-name">Direito de Família <span class="area-toggle" aria-hidden="true"></span></summary>
       <p class="area-desc">Divórcio, guarda, alimentos, adoção, reconhecimento de paternidade e demais questões do direito de família.</p>
       <p class="area-desc"><a class="profile-link" href="/areas/familia/">Saiba mais sobre Direito de Família</a></p>
     </details>
-    <details class="area-card">
+    <details class="area-card" name="areas-de-atuacao">
       <summary class="area-name">Direito das Sucessões <span class="area-toggle" aria-hidden="true"></span></summary>
       <p class="area-desc">Inventário, testamentos, planejamento sucessório e partilha de bens com segurança jurídica.</p>
       <p class="area-desc"><a class="profile-link" href="/areas/sucessoes/">Saiba mais sobre Direito das Sucessões</a></p>
     </details>
-    <details class="area-card">
+    <details class="area-card" name="areas-de-atuacao">
       <summary class="area-name">Direito do Consumidor <span class="area-toggle" aria-hidden="true"></span></summary>
       <p class="area-desc">Proteção ao consumidor, vícios de produtos, cobranças indevidas, negativação indevida e danos morais.</p>
       <p class="area-desc"><a class="profile-link" href="/areas/consumidor/">Saiba mais sobre Direito do Consumidor</a></p>
     </details>
-    <details class="area-card">
+    <details class="area-card" name="areas-de-atuacao">
       <summary class="area-name">Direito Imobiliário <span class="area-toggle" aria-hidden="true"></span></summary>
       <p class="area-desc">Compra e venda de imóveis, locação, usucapião, ação possessória e regularização de propriedades.</p>
       <p class="area-desc"><a class="profile-link" href="/areas/imobiliario/">Saiba mais sobre Direito Imobiliário</a></p>
     </details>
-    <details class="area-card">
+    <details class="area-card" name="areas-de-atuacao">
       <summary class="area-name">Direito Previdenciário <span class="area-toggle" aria-hidden="true"></span></summary>
       <p class="area-desc">Aposentadorias, benefícios por incapacidade, pensão por morte, revisões e concessões junto ao INSS.</p>
       <p class="area-desc"><a class="profile-link" href="/areas/previdenciario/">Saiba mais sobre Direito Previdenciário</a></p>
     </details>
-    <details class="area-card">
+    <details class="area-card" name="areas-de-atuacao">
       <summary class="area-name">Direito Empresarial <span class="area-toggle" aria-hidden="true"></span></summary>
       <p class="area-desc">Recuperação judicial, Falência, contratos comerciais e compliance.</p>
       <p class="area-desc"><a class="profile-link" href="/areas/empresarial/">Saiba mais sobre Direito Empresarial</a></p>
     </details>
-    <details class="area-card">
+    <details class="area-card" name="areas-de-atuacao">
       <summary class="area-name">Direito Contratual <span class="area-toggle" aria-hidden="true"></span></summary>
       <p class="area-desc">Elaboração, revisão e análise de contratos civis e empresariais, com foco em segurança e clareza.</p>
       <p class="area-desc"><a class="profile-link" href="/areas/contratual/">Saiba mais sobre Direito Contratual</a></p>
     </details>
-    <details class="area-card">
+    <details class="area-card" name="areas-de-atuacao">
       <summary class="area-name">Direito Migratório <span class="area-toggle" aria-hidden="true"></span></summary>
       <p class="area-desc">Residência permanente, naturalização, regularização migratória e assessoria a estrangeiros no Brasil.</p>
       <p class="area-desc"><a class="profile-link" href="/areas/migratorio/">Saiba mais sobre Direito Migratório</a></p>
     </details>
-    <details class="area-card">
-      <summary class="area-name">Direito da Saúde <span class="area-toggle" aria-hidden="true"></span></summary>
+    <details class="area-card" name="areas-de-atuacao">
+      <summary class="area-name">Direito Médico <span class="area-toggle" aria-hidden="true"></span></summary>
       <p class="area-desc">Assessoria jurídica em questões de acesso ao cuidado, atendimento e responsabilidade na saúde pública e privada.</p>
-      <p class="area-desc"><a class="profile-link" href="/areas/saude/">Saiba mais sobre Direito da Saúde</a></p>
+      <p class="area-desc"><a class="profile-link" href="/areas/saude/">Saiba mais sobre Direito Médico</a></p>
     </details>
-    <details class="area-card">
+    <details class="area-card" name="areas-de-atuacao">
       <summary class="area-name">Direito de Trânsito <span class="area-toggle" aria-hidden="true"></span></summary>
       <p class="area-desc">Assessoria em questões administrativas e judiciais relacionadas a habilitação e autuações de trânsito.</p>
       <p class="area-desc"><a class="profile-link" href="/areas/transito/">Saiba mais sobre Direito de Trânsito</a></p>
@@ -1455,6 +1442,7 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
           <select id="contact-area" name="area">
             <option value="" disabled selected>Selecione uma área</option>
             <option>Trabalhista</option>
+            <option>Penal Trabalhista</option>
             <option>Família</option>
             <option>Sucessões</option>
             <option>Consumidor</option>
@@ -1463,7 +1451,8 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
             <option>Empresarial</option>
             <option>Contratos</option>
             <option>Migração</option>
-            <option>Direito à Saúde</option>
+            <option>Direito Médico</option>
+            <option>Trânsito</option>
             <option>Outro</option>
           </select>
         </div>
@@ -1497,41 +1486,10 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11z"></path><path d="M3.5 6.75l8.5 6 8.5-6"></path></svg>
     </a>
   </div>
-  <div class="footer-copy">© 2026 Schmidt Mendes Advocacia — Todos os direitos reservados</div>
+  <div class="footer-copy"><a href="/acesso/">Portal do cliente</a> · <a href="/portal-do-cliente/">Orientações para clientes</a><br>© 2026 Schmidt Mendes Advocacia — Todos os direitos reservados</div>
   </div>
 </footer>
 
-<script>
-const menuButton = document.querySelector('.menu-toggle');
-const navigation = menuButton.closest('nav');
-menuButton.hidden = false;
-navigation.classList.add('interactive');
-function setMenu(open) {
-  navigation.classList.toggle('menu-open', open);
-  menuButton.setAttribute('aria-expanded', String(open));
-}
-menuButton.addEventListener('click', () => setMenu(!navigation.classList.contains('menu-open')));
-navigation.addEventListener('click', event => {
-  if (event.target.closest('a')) {
-    setMenu(false);
-    navigation.querySelectorAll('details[open]').forEach(detail => { detail.open = false; });
-  }
-});
-document.addEventListener('click', event => {
-  const contentMenu = navigation.querySelector('.nav-content');
-  if (contentMenu && !contentMenu.contains(event.target)) contentMenu.open = false;
-});
-document.addEventListener('keydown', event => {
-  const contentMenu = navigation.querySelector('.nav-content');
-  if (event.key === 'Escape' && contentMenu?.open) {
-    contentMenu.open = false;
-    contentMenu.querySelector('summary').focus();
-  }
-  if (event.key === 'Escape' && navigation.classList.contains('menu-open')) {
-    setMenu(false);
-    menuButton.focus();
-  }
-});
-</script>
+
 </body>
 </html>

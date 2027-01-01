@@ -94,13 +94,38 @@ footer p{margin:.25rem 0}
 @media(max-width:600px){.nav{flex-wrap:wrap;gap:.5rem}nav{width:100%;justify-content:space-between}.brand{font-size:1.2rem}.hero-grid{grid-template-columns:1fr;padding:3rem 0}.portrait{max-width:300px;margin:auto}.cards,.columns{grid-template-columns:1fr}.hero .actions{flex-direction:column}.card{padding:1.5rem}section.content{padding:3rem 0}.columns{gap:2rem}.wrap{width:88%}h1{font-size:3.5rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
-</head>
+<link rel="stylesheet" href="/assets/navegacao.css?v=20270101"><script src="/assets/navegacao.js?v=20270101" defer></script></head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header><div class="wrap nav">
-<a class="brand" href="/"><img src="/assets/Gemini_Generated_Image_hbgyanhbgyanhbgy-removebg-preview.png" alt="">Schmidt Mendes<br>Advocacia</a>
-<nav aria-label="Navegação principal"><a href="/">Início</a><a href="#servicos">Serviços</a><a href="#como-funciona">Como funciona</a><a href="#orcamento">Contato</a></nav>
-</div></header>
+<header class="sm-site-header">
+  <div class="sm-nav-inner">
+    <a class="sm-brand" href="/" aria-label="Schmidt Mendes Advocacia, início"><img src="/assets/Gemini_Generated_Image_hbgyanhbgyanhbgy-removebg-preview.png" alt=""><span>Schmidt Mendes<small>ADVOCACIA</small></span></a>
+    <a class="sm-client" href="/acesso/">Portal do cliente</a>
+    <button type="button" class="sm-menu-toggle" aria-controls="sm-menu-principal" aria-expanded="false" hidden>Menu <span aria-hidden="true">☰</span></button>
+    <nav class="sm-site-nav" id="sm-menu-principal" aria-label="Navegação principal">
+      <ul class="sm-menu">
+        <li><a href="/#areas">Áreas de atuação</a></li>
+        <li><a href="/#sobre">O escritório</a></li>
+        <li><a href="/calculos-juridicos/" aria-current="page">Cálculos trabalhistas</a></li>
+        <li><details><summary>Ferramentas</summary><ul class="sm-submenu">
+          <li><a href="/portal-juridico/">Portal jurídico</a></li>
+          <li><a href="/guia-juridico/">Guia de direitos</a></li>
+          <li><a href="/central-de-calculadoras/">Calculadoras jurídicas</a></li>
+          <li><a href="/calculadora-de-prazos/">Calculadora de prazos</a></li>
+          <li><a href="/dicionario-juridico/">Dicionário jurídico</a></li>
+          <li><a href="/portal-do-cliente/">Orientações para clientes</a></li>
+        </ul></details></li>
+        <li><details><summary>Conteúdos</summary><ul class="sm-submenu">
+          <li><a href="/publicacoes/">Publicações do Instagram</a></li>
+          <li><a href="/analises/">Análises jurídicas</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul></details></li>
+        <li><a href="/#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<div class="sm-local-nav" aria-label="Navegação de cálculos trabalhistas"><a href="#servicos">Serviços</a><a href="#como-funciona">Como funciona</a><a href="#orcamento">Solicitar orçamento</a></div>
 <main id="conteudo">
 <section class="hero"><div class="wrap hero-grid">
 <div><p class="eyebrow">Cálculos Trabalhistas • Atendimento nacional</p>
