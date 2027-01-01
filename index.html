@@ -1099,6 +1099,27 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
   #analises .areas-grid { grid-template-columns: 1fr; }
 }
 </style>
+<style id="blog-preview-links">
+#blog-destaques .blog-preview {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: linear-gradient(145deg, #511226, #39101e);
+}
+#blog-destaques .blog-preview-date { margin-bottom: .7rem; color: #efd199; font-size: .78rem; }
+#blog-destaques .blog-preview h3 a { text-decoration: none; }
+#blog-destaques .blog-preview h3 a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  content: "";
+}
+#blog-destaques .blog-preview:focus-within,
+#blog-destaques .blog-preview:hover { border-color: #c9a227; }
+#blog-destaques .blog-preview h3 a:focus-visible::after { outline: 2px solid #f6d697; outline-offset: 3px; }
+#blog-destaques .blog-preview-read { margin-top: auto; padding-top: 1rem; color: #f6d697; font-size: .88rem; }
+</style>
 </head>
 <body>
 
@@ -1356,8 +1377,8 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
   <h2 class="section-title" id="blog-destaques-titulo">Blog de <em>Sabrina Mendes</em></h2>
   <p class="blog-intro">Artigos de opinião sobre Direito, tecnologia e Engenharia de Computação.</p>
   <div class="blog-preview-grid">
-    <article class="blog-preview"><h3><a href="/blog/transparencia-julgamentos-virtuais/">O que uma tela de julgamento precisa explicar</a></h3><p>Uma reflexão sobre como os sistemas dos tribunais podem tornar os andamentos compreensíveis para quem acompanha um processo.</p></article>
-    <article class="blog-preview"><h3><a href="/blog/calendario-judicial-sistemas-digitais/">Por que um calendário judicial precisa explicar suas datas</a></h3><p>Uma reflexão sobre como sistemas judiciais podem explicar a origem de cada data e facilitar a conferência dos prazos.</p></article>
+    <article class="blog-preview"><time class="blog-preview-date" datetime="2026-12-27">27 dez. 2026</time><h3><a href="/blog/transparencia-julgamentos-virtuais/">O que uma tela de julgamento precisa explicar</a></h3><p>Uma reflexão sobre como os sistemas dos tribunais podem tornar os andamentos compreensíveis para quem acompanha um processo.</p><span class="blog-preview-read" aria-hidden="true">Ler artigo ↗</span></article>
+    <article class="blog-preview"><time class="blog-preview-date" datetime="2026-12-23">23 dez. 2026</time><h3><a href="/blog/calendario-judicial-sistemas-digitais/">Por que um calendário judicial precisa explicar suas datas</a></h3><p>Uma reflexão sobre como sistemas judiciais podem explicar a origem de cada data e facilitar a conferência dos prazos.</p><span class="blog-preview-read" aria-hidden="true">Ler artigo ↗</span></article>
     
   </div>
   <p class="blog-more"><a href="/blog/">Ver todos os artigos do blog <span aria-hidden="true">↗</span></a></p>
