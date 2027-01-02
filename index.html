@@ -1120,7 +1120,37 @@ footer{background:#35101C;border-top-color:var(--brand-gold)}
 #blog-destaques .blog-preview h3 a:focus-visible::after { outline: 2px solid #f6d697; outline-offset: 3px; }
 #blog-destaques .blog-preview-read { margin-top: auto; padding-top: 1rem; color: #f6d697; font-size: .88rem; }
 </style>
-<link rel="stylesheet" href="/assets/navegacao.css?v=20270101"><script src="/assets/navegacao.js?v=20270101" defer></script></head>
+<link rel="stylesheet" href="/assets/navegacao.css?v=20270101"><script src="/assets/navegacao.js?v=20270101" defer></script><style id="home-mobile-nav-finish">
+@media (max-width:1199px) {
+  .sm-site-header.sm-open .sm-site-nav {
+    margin-top: .25rem !important;
+    padding-bottom: .4rem !important;
+  }
+  .sm-site-header .sm-menu > li > a,
+  .sm-site-header .sm-menu > li > details > summary {
+    padding-inline: .85rem;
+    border: 1px solid #c9a22740;
+    border-radius: 8px;
+    background: #511226;
+  }
+  .sm-site-header .sm-menu > li > details[open] > summary {
+    border-color: #c9a227;
+    color: #ffe0a8;
+  }
+  .sm-site-header .sm-submenu {
+    margin-inline-start: .65rem;
+    border-color: #c9a22745;
+    background: #39101e;
+  }
+  .sm-site-header .sm-menu-toggle[aria-expanded="true"] {
+    background: #f0cf95;
+    color: #35101c;
+  }
+  .sm-site-header .sm-menu > li > a:hover,
+  .sm-site-header .sm-menu > li > details > summary:hover { background: #651a30; }
+}
+</style>
+</head>
 <body>
 
 <a class="skip-link" href="#principal">Pular para o conteúdo</a>
